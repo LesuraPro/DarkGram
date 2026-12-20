@@ -20,7 +20,7 @@
 /* Example: Hide "All Chats" */
 "Settings.Folders.AllChatsHidden" = "Hide \"%@\"";
 "Settings.Folders.RememberLast" = "Open Last Folder";
-"Settings.Folders.RememberLast.Notice" = "Swiftgram will open the last used folder when you restart the app or switch accounts.";
+"Settings.Folders.RememberLast.Notice" = "DarkGram will open the last used folder when you restart the app or switch accounts.";
 
 "Settings.Folders.CompactNames" = "Smaller spacing";
 "Settings.Folders.AllChatsTitle" = "\"All Chats\" title";
@@ -51,7 +51,7 @@
 /* Do not translate */
 "Settings.Translation.Backend.gtranslate" = "GTranslate";
 "Settings.Translation.Backend.system" = "System";
-"Settings.Translation.Backend.Notice" = "Swiftgram will fallback to %@ if selected translation service is not available.";
+"Settings.Translation.Backend.Notice" = "DarkGram will fallback to %@ if selected translation service is not available.";
 
 "Settings.Transcription.Header" = "VOICE-TO-TEXT";
 "Settings.Transcription.Backend" = "Service";
@@ -59,7 +59,7 @@
 "Settings.Transcription.Backend.default" = "Telegram";
 /* Do not translate */
 "Settings.Transcription.Backend.apple" = "Apple";
-"Settings.Transcription.Backend.Notice" = "Swiftgram will fallback to %@ if selected transcription service is not available.";
+"Settings.Transcription.Backend.Notice" = "DarkGram will fallback to %@ if selected transcription service is not available.";
 
 "Stories.Warning.Author" = "Author";
 "Stories.Warning.ViewStory" = "View Story?";
@@ -108,7 +108,7 @@
 "Common.RestartRequired" = "Restart required";
 "Common.RestartNow" = "Restart Now";
 "Common.OpenTelegram" = "Open Telegram";
-"Common.UseTelegramForPremium" = "Please note that to get Telegram Premium, you must use the official Telegram app. Once you have obtained Telegram Premium, all its features will become available in Swiftgram.";
+"Common.UseTelegramForPremium" = "Please note that to get Telegram Premium, you must use the official Telegram app. Once you have obtained Telegram Premium, all its features will become available in DarkGram.";
 "Common.UpdateOS" = "iOS update required";
 "Common.KnowWhatYouDo" = "Please, change these settings only if you know what they do.";
 
@@ -124,7 +124,7 @@
 "ContextMenu.SelectFromUser" = "Select from Author";
 
 "Settings.ContextMenu" = "CONTEXT MENU";
-"Settings.ContextMenu.Notice" = "Disabled entries will be available in \"Swiftgram\" sub-menu.";
+"Settings.ContextMenu.Notice" = "Disabled entries will be available in \"DarkGram\" sub-menu.";
 
 
 "Settings.ChatSwipeOptions" = "Chat List Swipe Options";
@@ -149,7 +149,7 @@
 
 "Chat.Created.Label" = "created";
 "Chat.Created.Copied" = "Creation date copied";
-/* Joined a chat. "joined Swiftgram Chat" */
+/* Joined a chat. "joined DarkGram Chat" */
 "Chat.JoinedDateTitle" = "joined %@";
 "Chat.JoinedDate.Copied" = "Join date copied";
 /* Date when user registered in Telegram. Will be shown like "Registered\n24 May 2016" */
@@ -174,7 +174,7 @@
 "Settings.secondsInMessages" = "Seconds in Messages";
 
 "Settings.CallConfirmation" = "Call Confirmation";
-"Settings.CallConfirmation.Notice" = "Swiftgram will ask for your confirmation before making a call.";
+"Settings.CallConfirmation.Notice" = "DarkGram will ask for your confirmation before making a call.";
 
 /* Confirmation before making a Call */
 "CallConfirmation.Audio.Title" = "Make a Call?";
@@ -202,11 +202,11 @@
 "SessionBackup.LoggedIn" = "Logged In";
 "SessionBackup.LoggedOut" = "Logged Out";
 "SessionBackup.DeleteAll.Title" = "Delete All Sessions?";
-"SessionBackup.DeleteAll.Text" = "All sessions will be removed from Keychain.\n\nAccounts will not be logged out from Swiftgram.";
+"SessionBackup.DeleteAll.Text" = "All sessions will be removed from Keychain.\n\nAccounts will not be logged out from DarkGram.";
 "SessionBackup.DeleteSingle.Title" = "Delete 1 (one) Session?";
-"SessionBackup.DeleteSingle.Text" = "%@ session will be removed from Keychain.\n\nAccount will not be logged out from Swiftgram.";
+"SessionBackup.DeleteSingle.Text" = "%@ session will be removed from Keychain.\n\nAccount will not be logged out from DarkGram.";
 "SessionBackup.RemoveFromApp.Title" = "Remove account from App?";
-"SessionBackup.RemoveFromApp.Text" = "%@ session WILL BE REMOVED from Swiftgram! Session will remain active, so you can restore it later.";
+"SessionBackup.RemoveFromApp.Text" = "%@ session WILL BE REMOVED from DarkGram! Session will remain active, so you can restore it later.";
 "SessionBackup.Notice" = "Sessions are encrypted and stored in the device Keychain. Sessions never leave your device.\n\nIMPORTANT: To restore sessions on a new device or after an OS reset, you MUST enable encrypted backups, otherwise Keychain won't be transfered.\n\nNOTE: Sessions may still be revoked by Telegram or from another device.";
 
 "AuthorizationError.Notice" = "Telegram logged out current session.";
@@ -233,11 +233,11 @@
 
 "PayWall.SessionBackup.Title" = "Accounts Backup";
 "PayWall.SessionBackup.Notice" = "Log-in to accounts without code, even after reinstall. Secure storage with on-device Keychain.";
-"PayWall.SessionBackup.Description" = "Changing device or deleting Swiftgram is no longer an issue. Restore all Sessions that are still Active on Telegram servers.";
+"PayWall.SessionBackup.Description" = "Changing device or deleting DarkGram is no longer an issue. Restore all Sessions that are still Active on Telegram servers.";
 
 "PayWall.MessageFilter.Title" = "Message Filter";
 "PayWall.MessageFilter.Notice" = "Reduce visibility of SPAM, promotions and annoying messages.";
-"PayWall.MessageFilter.Description" = "Create a list of keywords you don't want to see often and Swiftgram will reduce distractions.";
+"PayWall.MessageFilter.Description" = "Create a list of keywords you don't want to see often and DarkGram will reduce distractions.";
 
 "PayWall.Notifications.Title" = "Disable @mentions and replies";
 "PayWall.Notifications.Notice" = "Hide or mute non-important notifications.";
@@ -248,10 +248,10 @@
 "PayWall.InputToolbar.Description" = "Apply and clear Formatting or insert new lines like a Pro.";
 
 "PayWall.AppIcons.Title" = "Unique App Icons and Badges";
-"PayWall.AppIcons.Notice" = "Customize Swiftgram look on your home screen and screenshots.";
+"PayWall.AppIcons.Notice" = "Customize DarkGram look on your home screen and screenshots.";
 
-"PayWall.About.Title" = "About Swiftgram Pro";
-"PayWall.About.Notice" = "Free version of Swiftgram provides dozens of features and improvements over Telegram app. Innovating and keeping Swiftgram in sync with monthly Telegram updates is a huge effort that requires a lot of time and expensive hardware.\n\nSwiftgram is an open-source app that respects your privacy and doesn't bother you with ads. Subscribing to Swiftgram Pro you get access to exclusive features and support an independent developer.";
+"PayWall.About.Title" = "About DarkGram Pro";
+"PayWall.About.Notice" = "Free version of DarkGram provides dozens of features and improvements over Telegram app. Innovating and keeping DarkGram in sync with monthly Telegram updates is a huge effort that requires a lot of time and expensive hardware.\n\nDarkGram is an open-source app that respects your privacy and doesn't bother you with ads. Subscribing to DarkGram Pro you get access to exclusive features and support an independent developer.";
 /* DO NOT TRANSLATE */
 "PayWall.About.Signature" = "@Kylmakalle";
 /* DO NOT TRANSLATE */
@@ -265,8 +265,8 @@
 "PayWall.Privacy" = "Privacy Policy";
 "PayWall.TermsURL" = "https://swiftgram.app/terms";
 "PayWall.PrivacyURL" = "https://swiftgram.app/privacy";
-"PayWall.Notice.Markdown" = "By subscribing to Swiftgram Pro you agree to the [Swiftgram Terms of Service](%1$@) and [Privacy Policy](%2$@).";
-"PayWall.Notice.Raw" = "By subscribing to Swiftgram Pro you agree to the Swiftgram Terms of Service and Privacy Policy.";
+"PayWall.Notice.Markdown" = "By subscribing to DarkGram Pro you agree to the [DarkGram Terms of Service](%1$@) and [Privacy Policy](%2$@).";
+"PayWall.Notice.Raw" = "By subscribing to DarkGram Pro you agree to the DarkGram Terms of Service and Privacy Policy.";
 
 "PayWall.Button.OpenPro" = "Use Pro features";
 "PayWall.Button.Purchasing" = "Purchasing...";
@@ -292,3 +292,174 @@
 "Settings.NY.Style.lightning" = "Lightning";
 "Settings.NY.Notice" = "Available for a limited time only!";
 "Settings.HideAccountInNotifications" = "Hide Account in Notifications";
+
+"Chat.Created" = "created: %@";
+"Settings.Ghost.Title" = "Ghost Mode";
+"Settings.Ghost.Full" = "Full anonymity";
+"Settings.Ghost.StealthStories" = "Stealth story viewing";
+"Settings.Ghost.Status.Full" = "Full anonymity is on. Read receipts, typing status and online presence are never sent, and stories are not reported as viewed.";
+"Settings.Ghost.Status.Stories" = "Stories are not reported as viewed. Read receipts, typing status and online presence are still sent.";
+"Settings.Ghost.Status.Off" = "Off. Others can see your read receipts, when you are typing and when you were last online.";
+"Settings.History.Title" = "Message history";
+"Settings.History.KeepDeleted" = "Keep deleted messages";
+"Settings.History.KeepEdits" = "Keep edit history";
+"Settings.History.Notice" = "Deleted incoming messages stay in this chat instead of disappearing, and earlier versions of edited messages are recorded. Applies only to messages received while this is on; nothing is uploaded anywhere.";
+"ContextMenu.EditHistory" = "Edit history";
+"ContextMenu.EditHistory.Current" = "Current version:";
+"Settings.History.BypassCopyProtection" = "Ignore content protection";
+"Settings.History.BypassCopyProtection.Notice" = "Allows saving media and copying text in chats and channels where the owner disabled it. The restriction is enforced only by the app, so lifting it stays on this device.";
+"SendConfirmation.Title" = "Send to this chat?";
+"SendConfirmation.Send" = "Send";
+"Settings.ConfirmSend" = "Confirm sending to groups";
+"Settings.ConfirmSend.Notice" = "Asks for confirmation before posting into a group or channel, naming the chat. One-to-one chats are never interrupted.";
+"NotifyKeywords.Title" = "Keyword alerts";
+"NotifyKeywords.SubTitle" = "Get a notification whenever one of these words appears in any chat, including muted ones.";
+"QuickReplies.Title" = "Quick replies";
+"QuickReplies.SubTitle" = "Canned texts offered from the formatting toolbar above the keyboard. Tap one to insert it at the cursor.";
+"ContextMenu.SetAlias" = "Local name";
+"ContextMenu.SetAlias.Subtitle" = "Shown only to you. Leave empty to use the real name again.";
+"ContextMenu.ExportChat" = "Export chat";
+"Settings.MoreFeatures" = "More features";
+"Settings.DarkGram.Header" = "DarkGram";
+"Settings.DarkGram.Notice" = "Everything below exists only in DarkGram. Standard Telegram settings continue further down this screen.";
+"Settings.Protection.Title" = "Protection and control";
+"Settings.MoreFeatures.Notice" = "Keyword alerts, quick replies, message filter, session backup, app icons and badges.";
+"Settings.Backup.Title" = "Settings backup";
+"Settings.Backup.Export" = "Export settings";
+"Settings.Backup.Import" = "Import settings";
+"Settings.Backup.Notice" = "Saves every DarkGram toggle to one file. Refreshing the signature and installing a newer build both keep your settings; only deleting the app loses them.";
+"SettingsBackup.Export.Failed" = "Could not write the settings file.";
+"SettingsBackup.Import.Failed" = "That file holds no recognisable settings.";
+"SettingsBackup.Import.Done" = "Settings restored. Restart the app to apply everything.";
+"Settings.Ghost.Schedule" = "Scheduled";
+"Settings.Ghost.Schedule.From" = "From";
+"Settings.Ghost.Schedule.To" = "Until";
+"Settings.Ghost.Schedule.Notice" = "Turns Ghost Mode on automatically inside this window. A window that crosses midnight, such as 23:00 to 07:00, works as expected.";
+"Settings.KeywordAlertSound" = "Distinct sound for keyword alerts";
+"Settings.KeywordAlertSound.Notice" = "Keyword alerts use a more insistent sound than ordinary messages, so a watched word is not missed among them.";
+"ContextMenu.ContactNote" = "Note about contact";
+"ContextMenu.ContactNote.Subtitle" = "Private, stored on this device only. Leave empty to remove.";
+"ContextMenu.GhostChat" = "Ghost this chat";
+"ContextMenu.UnghostChat" = "Stop ghosting this chat";
+"ContextMenu.ChatInfo" = "Chat summary";
+"ChatInfo.Contact.Mutual" = "You are in each other's contacts.";
+"ChatInfo.Contact.NotMutual" = "Not a mutual contact — they most likely do not have you saved.";
+"ChatInfo.Total" = "Messages";
+"ChatInfo.Mine" = "Sent by you";
+"ChatInfo.Theirs" = "Received";
+"ChatInfo.Deleted" = "Kept after deletion";
+"ChatInfo.Range" = "Period";
+"ChatInfo.Notice" = "Counts cover the history stored on this device, not the full server-side history.";
+"Settings.LocalSearch" = "Search downloaded history first";
+"Settings.LocalSearch.Notice" = "Results from messages already on this device appear instantly and work with no connection. The server is still asked when nothing is found locally.";
+"Settings.Diagnostics.Title" = "Diagnostics";
+"Settings.Diagnostics.LastFailure" = "Last failure";
+"Settings.Diagnostics.Notice" = "Recorded on this device only and never sent anywhere. Useful when reporting a problem.";
+"Settings.Signature.Remaining" = "Days of signature left";
+"Settings.Signature.Expired" = "The signature has expired. Re-sign the app to open it again.";
+"SettingsBackup.Diagnostics.Title" = "Last failure";
+"SettingsBackup.Diagnostics.Clean" = "The previous run exited normally.";
+"SettingsBackup.Diagnostics.Copy" = "Copy";
+"SettingsBackup.Diagnostics.Clear" = "Clear";
+"BulkDelete.Title" = "Delete all my messages";
+"BulkDelete.Confirm" = "This removes every message you sent in this chat, for everyone. It cannot be undone. Messages to delete:";
+"BulkDelete.Action" = "Delete";
+"BulkDelete.None" = "You have no messages in this chat.";
+"ChatInfo.Storage" = "Cached media";
+"ChatList.Ghost.Enable" = "Turn on Ghost Mode";
+"ChatList.Ghost.Disable" = "Turn off Ghost Mode";
+"Settings.Gestures.DoubleTapIncoming" = "Double tap on their message";
+"Settings.Gestures.DoubleTapOutgoing" = "Double tap on your message";
+"Settings.Gestures.Action.default" = "Send a reaction";
+"Settings.Gestures.Action.none" = "Do nothing";
+"Settings.Gestures.Action.edit" = "Edit";
+"Settings.Gestures.Action.reply" = "Reply";
+"Settings.Gestures.Action.copy" = "Copy text";
+"Settings.Protection.SuspiciousNames" = "Expose disguised file names";
+"Settings.Protection.SuspiciousNames.Notice" = "Marks file names that use invisible characters to reverse how they read, or that mix alphabets so one name can imitate another. The real name is shown instead of the disguised one.";
+"Settings.Protection.SessionWatch" = "Warn about new sessions";
+"Settings.Protection.SessionWatch.Notice" = "Checks active sessions on launch and tells you when one appears that was not there before. The first run only records what already exists.";
+"SessionWatch.Title" = "New session";
+"SessionWatch.Text" = "A session signed in that was not there before:";
+"SessionWatch.Dismiss" = "OK";
+"ChatInfo.Registered" = "Account age";
+"ChatInfo.Registered.Recent" = "recent (estimate unavailable)";
+"ChatInfo.Signals" = "Signals";
+"ChatInfo.Signal.NoUsername" = "no username";
+"ChatInfo.Signal.NoPhoto" = "no photo";
+"ChatInfo.Signal.Scam" = "reported as scam";
+"ChatInfo.Signal.Fake" = "reported as fake";
+"Privacy.Audit.Title" = "What strangers can see";
+"Privacy.Audit.Exposed" = "Visible to everyone:";
+"Privacy.Audit.None" = "Nothing is visible to everyone.";
+"Privacy.Audit.Hidden" = "Restricted settings:";
+"Privacy.Audit.Discovery" = "Anyone who has your phone number can find your account.";
+"Privacy.LastSeen" = "Last seen";
+"Privacy.Photo" = "Profile photo";
+"Privacy.Forwards" = "Link on forwarded messages";
+"Privacy.Phone" = "Phone number";
+"Privacy.Groups" = "Adding to groups";
+"Privacy.Calls" = "Calls";
+"Privacy.VoiceMessages" = "Voice messages";
+"Privacy.Bio" = "Bio";
+"Connection.Title" = "Connection";
+"Connection.State" = "State";
+"Connection.State.Online" = "Connected";
+"Connection.State.Connecting" = "Connecting";
+"Connection.State.Updating" = "Updating";
+"Connection.State.NoNetwork" = "Waiting for network";
+"Connection.Datacenter" = "Data centre";
+"Connection.Proxy.Active" = "Proxy carrying this connection";
+"Connection.Proxy.Direct" = "Direct connection, no proxy in use.";
+"Settings.Protection.NameChanges" = "Record name changes";
+"Settings.Protection.NameChanges.Notice" = "Notes when a contact or channel changes the name or username it presents. Shown in chat info. A sold or stolen account keeps its history and its place in the list while becoming someone else.";
+"ChatInfo.Renamed" = "Renamed";
+"ChatInfo.UsernameChanged" = "Username changed";
+"Settings.Protection.LinkTracking" = "Strip tracking from links";
+"Settings.Protection.LinkTracking.Notice" = "Removes identifying query parameters before a link is opened. They survive copying and forwarding, so a shared link can otherwise carry the identity of whoever received it first to everyone who opens it.";
+"DangerousFile.Title" = "This file is not a document";
+"DangerousFile.Profile" = "This is a configuration profile. Installing one can add a root certificate and a proxy, letting whoever issued it read your encrypted traffic. Open it only if you know exactly who sent it and why.";
+"DangerousFile.Shortcut" = "This is a shortcut. It runs actions on your device rather than displaying content.";
+"DangerousFile.Executable" = "This is a program. It is inert on iOS, but it will run if you open it on a computer.";
+"DangerousFile.Script" = "This is a script. It is inert on iOS, but it will run if you open it on a computer.";
+"DangerousFile.Open" = "Open anyway";
+"DangerousFile.Cancel" = "Cancel";
+"Launch.Duration" = "Last launch took";
+"LinkCheck.Blocked.Title" = "Domain blocked";
+"LinkCheck.Blocked.Text" = "This address is on your blocklist and was not opened:";
+"LinkCheck.Warning.blockedDomain" = "The domain is on your blocklist.";
+"LinkCheck.Warning.userInfo" = "Everything before the @ is a decoy: the browser drops it and opens the address after the @.";
+"LinkCheck.Warning.punycode" = "The domain is written in punycode (xn--), which is how a look-alike address appears when copied as text.";
+"LinkCheck.Warning.mixedScripts" = "The domain mixes alphabets: some letters look Latin but are not.";
+"LinkCheck.Warning.ipAddress" = "A bare IP address instead of a site name. Ordinary sites do not need one.";
+"SendCheck.Title" = "Check before sending";
+"SendCheck.SendAnyway" = "Send anyway";
+"SendCheck.LoginCode" = "This message contains your Telegram login code. Whoever receives it can sign in to your account. Support, friends and bots never ask for it.";
+"SendCheck.Location" = "A photo being sent as a file records where it was taken:";
+"FileHash.NotDownloaded" = "The file is not on this device yet. Only a downloaded file can be hashed.";
+"FileHash.Copy" = "Copy";
+"ChatInfo.Signal.Impersonation" = "claims to be a service but is not verified";
+"Privacy.Audit.TwoStepOff" = "No cloud password (two-step verification) is set. A login code alone is enough to take this account.";
+"Privacy.Audit.NoRecoveryEmail" = "The cloud password has no recovery email.";
+"Settings.Protection.LinkAddress" = "Check link addresses";
+"Settings.Protection.LinkAddress.Notice" = "Warns when a link goes somewhere other than it looks: a decoy before @, punycode, mixed alphabets, a bare IP.";
+"Settings.Protection.BlockedDomains" = "Domain blocklist";
+"Settings.Protection.BlockedDomains.Hint" = "Domains separated by commas. Subdomains are blocked too.";
+"BlockedDomains.Cancel" = "Cancel";
+"BlockedDomains.Save" = "Save";
+"Settings.Protection.LoginCode" = "Login code guard";
+"Settings.Protection.LoginCode.Notice" = "Stops a message that contains the code Telegram just sent you, even written with spaces or dashes.";
+"Settings.Protection.FileLocation" = "Location in files";
+"Settings.Protection.FileLocation.Notice" = "Warns when a photo sent as a file records where it was taken.";
+"Settings.Protection.HidePreviews" = "Hide text in chat list";
+"Settings.Protection.PrivacyBlur" = "Blur in app switcher";
+"Settings.Protection.Screen.Notice" = "Against whoever is looking at your screen: the chat list shows only names, and DarkGram is blurred in the app switcher.";
+"SecurityLog.Title" = "Security log";
+"SecurityLog.Empty" = "Nothing has happened yet.";
+"SecurityLog.Clear" = "Clear";
+"SecurityLog.Kind.session" = "New session";
+"SecurityLog.Kind.rename" = "Name changed";
+"SecurityLog.Kind.blockedLink" = "Link blocked";
+"SecurityLog.Kind.suspiciousLink" = "Suspicious link";
+"SecurityLog.Kind.loginCode" = "Login code about to be sent";
+"SecurityLog.Kind.fileLocation" = "File with location";

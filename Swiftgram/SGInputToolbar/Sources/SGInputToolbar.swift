@@ -25,16 +25,26 @@ public struct ChatToolbarView: View {
     @State private var actionGeneration = UUID()
     @Binding private var showNewLine: Bool
     
+
+    // MARK: DarkGram - canned replies. Optional with defaults so existing call sites
+    // compile unchanged; the button hides itself when no templates are configured.
+    var quickReplies: [String] = []
+    var onQuickReply: ((String) -> Void)?
+
     public init(
         showsDateAction: Bool = false,
         showNewLine: Binding<Bool>,
         hasInputSelection: @escaping () -> Bool = { true },
-        onAction: @escaping (SGInputToolbarAction) -> Void
+        onAction: @escaping (SGInputToolbarAction) -> Void,
+        quickReplies: [String] = [],
+        onQuickReply: ((String) -> Void)? = nil
     ) {
         self.onAction = onAction
         self.hasInputSelection = hasInputSelection
         self.showsDateAction = showsDateAction
         self._showNewLine = showNewLine
+        self.quickReplies = quickReplies
+        self.onQuickReply = onQuickReply
     }
     
     public func setShowNewLine(_ value: Bool) {
@@ -76,6 +86,20 @@ public struct ChatToolbarView: View {
                     Image(systemName: "pencil.slash")
                 }
                 .buttonStyle(ToolbarButtonStyle())
+                if !quickReplies.isEmpty, let onQuickReply = onQuickReply {
+                    if #available(iOS 14.0, *) {
+                        Menu {
+                            ForEach(quickReplies, id: \.self) { reply in
+                                Button(reply) {
+                                    onQuickReply(reply)
+                                }
+                            }
+                        } label: {
+                            Image(systemName: "text.badge.plus")
+                        }
+                        .buttonStyle(ToolbarButtonStyle())
+                    }
+                }
                 Spacer()
                 // Quote Button
                 Button(action: { self.performAction(.quote) }) {

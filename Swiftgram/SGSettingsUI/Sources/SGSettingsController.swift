@@ -22,12 +22,17 @@ import AppBundle
 import WebKit
 import PeerNameColorScreen
 import UndoUI
-
+import SGProUI
 
 private enum SGControllerSection: Int32, SGItemListSection {
     case search
     case trending
     case content
+    case ghost
+    case messageHistory
+    case protection
+    case backup
+    case diagnostics
     case tabs
     case folders
     case chatList
@@ -60,6 +65,24 @@ private enum SGBoolSetting: String {
     case rememberLastFolder
     case sendLargePhotos
     case storyStealthMode
+    case ghostMode
+    case stealthStoryViews
+    case ghostScheduleEnabled
+    case keywordAlertSound
+    case preferLocalSearch
+    case keepDeletedMessages
+    case keepEditHistory
+    case bypassCopyProtection
+    case warnSuspiciousNames
+    case sessionWatchEnabled
+    case trackNameChanges
+    case stripLinkTracking
+    case checkLinkAddress
+    case guardLoginCode
+    case warnFileMetadata
+    case hideChatPreviews
+    case privacyBlur
+    case confirmSendToGroup
     case disableSwipeToRecordStory
     case disableDeleteChatSwipeOption
     case quickTranslateButton
@@ -93,7 +116,6 @@ private enum SGBoolSetting: String {
     case compactFolderNames
     case allChatsHidden
     case defaultEmojisFirst
-    case messageDoubleTapActionOutgoingEdit
     case wideChannelPosts
     case forceEmojiTab
     case forceBuiltInMic
@@ -118,6 +140,11 @@ private enum SGOneFromManySetting: String {
 //    case allChatsFolderPositionOverride
     case translationBackend
     case transcriptionBackend
+    case ghostScheduleFrom
+    case ghostScheduleTo
+    // MARK: DarkGram
+    case doubleTapIncoming
+    case doubleTapOutgoing
 }
 
 private enum SGSliderSetting: String {
@@ -127,6 +154,14 @@ private enum SGSliderSetting: String {
 }
 
 private enum SGDisclosureLink: String {
+    case moreFeatures
+    case privacyAudit
+    case connectionInfo
+    case blockedDomains
+    case securityLog
+    case exportSettings
+    case importSettings
+    case diagnostics
     case contentSettings
     case languageSettings
 }
@@ -170,6 +205,95 @@ private func SGControllerEntries(presentationData: PresentationData, callListSet
         id.increment(1)
     }
     
+    // MARK: DarkGram - everything specific to this fork lives here, at the top of the screen
+    // and split by what it actually does, so a user can tell the groups apart without trying
+    // each toggle. Every group carries a description.
+    entries.append(.header(id: id.count, section: .ghost, text: i18n("Settings.DarkGram.Header", lang).uppercased(), badge: nil))
+    entries.append(.notice(id: id.count, section: .ghost, text: i18n("Settings.DarkGram.Notice", lang)))
+
+    entries.append(.header(id: id.count, section: .ghost, text: i18n("Settings.Ghost.Title", lang).uppercased(), badge: nil))
+    entries.append(.toggle(id: id.count, section: .ghost, settingName: .ghostMode, value: SGSimpleSettings.shared.ghostMode, text: i18n("Settings.Ghost.Full", lang), enabled: true))
+    entries.append(.toggle(id: id.count, section: .ghost, settingName: .stealthStoryViews, value: SGSimpleSettings.shared.stealthStoryViews || SGSimpleSettings.shared.ghostMode, text: i18n("Settings.Ghost.StealthStories", lang), enabled: !SGSimpleSettings.shared.ghostMode))
+    // Status line. The list rebuilds its entries on every toggle, so this reflects live state.
+    let ghostStatusKey: String
+    if SGSimpleSettings.shared.ghostMode {
+        ghostStatusKey = "Settings.Ghost.Status.Full"
+    } else if SGSimpleSettings.shared.stealthStoryViews {
+        ghostStatusKey = "Settings.Ghost.Status.Stories"
+    } else {
+        ghostStatusKey = "Settings.Ghost.Status.Off"
+    }
+    entries.append(.notice(id: id.count, section: .ghost, text: i18n(ghostStatusKey, lang)))
+
+    entries.append(.toggle(id: id.count, section: .ghost, settingName: .ghostScheduleEnabled, value: SGSimpleSettings.shared.ghostScheduleEnabled, text: i18n("Settings.Ghost.Schedule", lang), enabled: true))
+    if SGSimpleSettings.shared.ghostScheduleEnabled {
+        entries.append(.oneFromManySelector(id: id.count, section: .ghost, settingName: .ghostScheduleFrom, text: i18n("Settings.Ghost.Schedule.From", lang), value: String(format: "%02d:00", SGSimpleSettings.shared.ghostScheduleFromHour), enabled: true))
+        entries.append(.oneFromManySelector(id: id.count, section: .ghost, settingName: .ghostScheduleTo, text: i18n("Settings.Ghost.Schedule.To", lang), value: String(format: "%02d:00", SGSimpleSettings.shared.ghostScheduleToHour), enabled: true))
+    } else {
+        id.increment(2)
+    }
+    entries.append(.notice(id: id.count, section: .ghost, text: i18n("Settings.Ghost.Schedule.Notice", lang)))
+
+    entries.append(.header(id: id.count, section: .messageHistory, text: i18n("Settings.History.Title", lang).uppercased(), badge: nil))
+    entries.append(.toggle(id: id.count, section: .messageHistory, settingName: .keepDeletedMessages, value: SGSimpleSettings.shared.keepDeletedMessages, text: i18n("Settings.History.KeepDeleted", lang), enabled: true))
+    entries.append(.toggle(id: id.count, section: .messageHistory, settingName: .keepEditHistory, value: SGSimpleSettings.shared.keepEditHistory, text: i18n("Settings.History.KeepEdits", lang), enabled: true))
+    entries.append(.notice(id: id.count, section: .messageHistory, text: i18n("Settings.History.Notice", lang)))
+
+    entries.append(.header(id: id.count, section: .protection, text: i18n("Settings.Protection.Title", lang).uppercased(), badge: nil))
+    entries.append(.toggle(id: id.count, section: .protection, settingName: .bypassCopyProtection, value: SGSimpleSettings.shared.bypassCopyProtection, text: i18n("Settings.History.BypassCopyProtection", lang), enabled: true))
+    entries.append(.toggle(id: id.count, section: .protection, settingName: .warnSuspiciousNames, value: SGSimpleSettings.shared.warnSuspiciousNames, text: i18n("Settings.Protection.SuspiciousNames", lang), enabled: true))
+    entries.append(.notice(id: id.count, section: .protection, text: i18n("Settings.Protection.SuspiciousNames.Notice", lang)))
+    entries.append(.toggle(id: id.count, section: .protection, settingName: .sessionWatchEnabled, value: SGSimpleSettings.shared.sessionWatchEnabled, text: i18n("Settings.Protection.SessionWatch", lang), enabled: true))
+    entries.append(.notice(id: id.count, section: .protection, text: i18n("Settings.Protection.SessionWatch.Notice", lang)))
+    entries.append(.toggle(id: id.count, section: .protection, settingName: .trackNameChanges, value: SGSimpleSettings.shared.trackNameChanges, text: i18n("Settings.Protection.NameChanges", lang), enabled: true))
+    entries.append(.notice(id: id.count, section: .protection, text: i18n("Settings.Protection.NameChanges.Notice", lang)))
+    entries.append(.toggle(id: id.count, section: .protection, settingName: .stripLinkTracking, value: SGSimpleSettings.shared.stripLinkTracking, text: i18n("Settings.Protection.LinkTracking", lang), enabled: true))
+    entries.append(.notice(id: id.count, section: .protection, text: i18n("Settings.Protection.LinkTracking.Notice", lang)))
+    // MARK: DarkGram - second batch: what a link really points at, what is about to be sent,
+    // and who can see the screen.
+    entries.append(.toggle(id: id.count, section: .protection, settingName: .checkLinkAddress, value: SGSimpleSettings.shared.checkLinkAddress, text: i18n("Settings.Protection.LinkAddress", lang), enabled: true))
+    entries.append(.notice(id: id.count, section: .protection, text: i18n("Settings.Protection.LinkAddress.Notice", lang)))
+    entries.append(.disclosure(id: id.count, section: .protection, link: .blockedDomains, text: i18n("Settings.Protection.BlockedDomains", lang)))
+    entries.append(.toggle(id: id.count, section: .protection, settingName: .guardLoginCode, value: SGSimpleSettings.shared.guardLoginCode, text: i18n("Settings.Protection.LoginCode", lang), enabled: true))
+    entries.append(.notice(id: id.count, section: .protection, text: i18n("Settings.Protection.LoginCode.Notice", lang)))
+    entries.append(.toggle(id: id.count, section: .protection, settingName: .warnFileMetadata, value: SGSimpleSettings.shared.warnFileMetadata, text: i18n("Settings.Protection.FileLocation", lang), enabled: true))
+    entries.append(.notice(id: id.count, section: .protection, text: i18n("Settings.Protection.FileLocation.Notice", lang)))
+    entries.append(.toggle(id: id.count, section: .protection, settingName: .hideChatPreviews, value: SGSimpleSettings.shared.hideChatPreviews, text: i18n("Settings.Protection.HidePreviews", lang), enabled: true))
+    entries.append(.toggle(id: id.count, section: .protection, settingName: .privacyBlur, value: SGSimpleSettings.shared.privacyBlur, text: i18n("Settings.Protection.PrivacyBlur", lang), enabled: true))
+    entries.append(.notice(id: id.count, section: .protection, text: i18n("Settings.Protection.Screen.Notice", lang)))
+    entries.append(.notice(id: id.count, section: .protection, text: i18n("Settings.History.BypassCopyProtection.Notice", lang)))
+    entries.append(.toggle(id: id.count, section: .protection, settingName: .confirmSendToGroup, value: SGSimpleSettings.shared.confirmSendToGroup, text: i18n("Settings.ConfirmSend", lang), enabled: true))
+    entries.append(.notice(id: id.count, section: .protection, text: i18n("Settings.ConfirmSend.Notice", lang)))
+    entries.append(.toggle(id: id.count, section: .protection, settingName: .preferLocalSearch, value: SGSimpleSettings.shared.preferLocalSearch, text: i18n("Settings.LocalSearch", lang), enabled: true))
+    entries.append(.notice(id: id.count, section: .protection, text: i18n("Settings.LocalSearch.Notice", lang)))
+    entries.append(.toggle(id: id.count, section: .protection, settingName: .keywordAlertSound, value: SGSimpleSettings.shared.keywordAlertSound, text: i18n("Settings.KeywordAlertSound", lang), enabled: true))
+    entries.append(.notice(id: id.count, section: .protection, text: i18n("Settings.KeywordAlertSound.Notice", lang)))
+    entries.append(.disclosure(id: id.count, section: .protection, link: .moreFeatures, text: i18n("Settings.MoreFeatures", lang)))
+    entries.append(.notice(id: id.count, section: .protection, text: i18n("Settings.MoreFeatures.Notice", lang)))
+
+    entries.append(.header(id: id.count, section: .backup, text: i18n("Settings.Backup.Title", lang).uppercased(), badge: nil))
+    entries.append(.disclosure(id: id.count, section: .backup, link: .exportSettings, text: i18n("Settings.Backup.Export", lang)))
+    entries.append(.disclosure(id: id.count, section: .backup, link: .importSettings, text: i18n("Settings.Backup.Import", lang)))
+    entries.append(.notice(id: id.count, section: .backup, text: i18n("Settings.Backup.Notice", lang)))
+
+    entries.append(.header(id: id.count, section: .diagnostics, text: i18n("Settings.Diagnostics.Title", lang).uppercased(), badge: nil))
+    if let days = DarkGramSignature.daysRemaining {
+        let signatureText: String
+        if days <= 0 {
+            signatureText = i18n("Settings.Signature.Expired", lang)
+        } else {
+            signatureText = i18n("Settings.Signature.Remaining", lang) + ": \(days)"
+        }
+        entries.append(.notice(id: id.count, section: .diagnostics, text: signatureText))
+    } else {
+        id.increment(1)
+    }
+    entries.append(.disclosure(id: id.count, section: .diagnostics, link: .privacyAudit, text: i18n("Privacy.Audit.Title", lang)))
+    entries.append(.disclosure(id: id.count, section: .diagnostics, link: .connectionInfo, text: i18n("Connection.Title", lang)))
+    entries.append(.disclosure(id: id.count, section: .diagnostics, link: .securityLog, text: i18n("SecurityLog.Title", lang)))
+    entries.append(.disclosure(id: id.count, section: .diagnostics, link: .diagnostics, text: i18n("Settings.Diagnostics.LastFailure", lang)))
+    entries.append(.notice(id: id.count, section: .diagnostics, text: i18n("Settings.Diagnostics.Notice", lang)))
+
     entries.append(.header(id: id.count, section: .tabs, text: i18n("Settings.Tabs.Header", lang), badge: nil))
     entries.append(.toggle(id: id.count, section: .tabs, settingName: .hideTabBar, value: SGSimpleSettings.shared.hideTabBar, text: i18n("Settings.Tabs.HideTabBar", lang), enabled: true))
     entries.append(.toggle(id: id.count, section: .tabs, settingName: .showContactsTab, value: callListSettings.showContactsTab, text: i18n("Settings.Tabs.ShowContacts", lang), enabled: !SGSimpleSettings.shared.hideTabBar))
@@ -315,7 +439,10 @@ private func SGControllerEntries(presentationData: PresentationData, callListSet
     entries.append(.toggle(id: id.count, section: .other, settingName: .hideChannelBottomButton, value: !SGSimpleSettings.shared.hideChannelBottomButton, text: i18n("Settings.showChannelBottomButton", lang), enabled: true))
     entries.append(.toggle(id: id.count, section: .other, settingName: .wideChannelPosts, value: SGSimpleSettings.shared.wideChannelPosts, text: i18n("Settings.wideChannelPosts", lang), enabled: true))
     entries.append(.toggle(id: id.count, section: .other, settingName: .secondsInMessages, value: SGSimpleSettings.shared.secondsInMessages, text: i18n("Settings.secondsInMessages", lang), enabled: true))
-    entries.append(.toggle(id: id.count, section: .other, settingName: .messageDoubleTapActionOutgoingEdit, value: SGSimpleSettings.shared.messageDoubleTapActionOutgoing == SGSimpleSettings.MessageDoubleTapAction.edit.rawValue, text: i18n("Settings.messageDoubleTapActionOutgoingEdit", lang), enabled: true))
+    // MARK: DarkGram - a two-state toggle could not express five actions, let alone the
+    // incoming side, which upstream did not expose at all.
+    entries.append(.oneFromManySelector(id: id.count, section: .other, settingName: .doubleTapIncoming, text: i18n("Settings.Gestures.DoubleTapIncoming", lang), value: i18n("Settings.Gestures.Action.\(SGSimpleSettings.shared.messageDoubleTapActionIncoming)", lang), enabled: true))
+    entries.append(.oneFromManySelector(id: id.count, section: .other, settingName: .doubleTapOutgoing, text: i18n("Settings.Gestures.DoubleTapOutgoing", lang), value: i18n("Settings.Gestures.Action.\(SGSimpleSettings.shared.messageDoubleTapActionOutgoing)", lang), enabled: true))
     entries.append(.toggle(id: id.count, section: .other, settingName: .hideRecordingButton, value: !SGSimpleSettings.shared.hideRecordingButton, text: i18n("Settings.RecordingButton", lang), enabled: true))
     entries.append(.toggle(id: id.count, section: .other, settingName: .disableSnapDeletionEffect, value: !SGSimpleSettings.shared.disableSnapDeletionEffect, text: i18n("Settings.SnapDeletionEffect", lang), enabled: true))
     entries.append(.toggle(id: id.count, section: .other, settingName: .disableSendAsButton, value: !SGSimpleSettings.shared.disableSendAsButton, text: i18n("Settings.SendAsButton", lang, strings.Conversation_SendMesageAs), enabled: true))
@@ -419,6 +546,42 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
             SGSimpleSettings.shared.sendLargePhotos = value
         case .storyStealthMode:
             SGSimpleSettings.shared.storyStealthMode = value
+        case .ghostMode:
+            SGSimpleSettings.shared.ghostMode = value
+        case .stealthStoryViews:
+            SGSimpleSettings.shared.stealthStoryViews = value
+        case .ghostScheduleEnabled:
+            SGSimpleSettings.shared.ghostScheduleEnabled = value
+        case .keywordAlertSound:
+            SGSimpleSettings.shared.keywordAlertSound = value
+        case .preferLocalSearch:
+            SGSimpleSettings.shared.preferLocalSearch = value
+        case .keepDeletedMessages:
+            SGSimpleSettings.shared.keepDeletedMessages = value
+        case .keepEditHistory:
+            SGSimpleSettings.shared.keepEditHistory = value
+        case .bypassCopyProtection:
+            SGSimpleSettings.shared.bypassCopyProtection = value
+        case .warnSuspiciousNames:
+            SGSimpleSettings.shared.warnSuspiciousNames = value
+        case .sessionWatchEnabled:
+            SGSimpleSettings.shared.sessionWatchEnabled = value
+        case .trackNameChanges:
+            SGSimpleSettings.shared.trackNameChanges = value
+        case .stripLinkTracking:
+            SGSimpleSettings.shared.stripLinkTracking = value
+        case .checkLinkAddress:
+            SGSimpleSettings.shared.checkLinkAddress = value
+        case .guardLoginCode:
+            SGSimpleSettings.shared.guardLoginCode = value
+        case .warnFileMetadata:
+            SGSimpleSettings.shared.warnFileMetadata = value
+        case .hideChatPreviews:
+            SGSimpleSettings.shared.hideChatPreviews = value
+        case .privacyBlur:
+            SGSimpleSettings.shared.privacyBlur = value
+        case .confirmSendToGroup:
+            SGSimpleSettings.shared.confirmSendToGroup = value
         case .disableSwipeToRecordStory:
             SGSimpleSettings.shared.disableSwipeToRecordStory = value
         case .quickTranslateButton:
@@ -497,8 +660,6 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
             askForRestart?()
         case .defaultEmojisFirst:
             SGSimpleSettings.shared.defaultEmojisFirst = value
-        case .messageDoubleTapActionOutgoingEdit:
-            SGSimpleSettings.shared.messageDoubleTapActionOutgoing = value ? SGSimpleSettings.MessageDoubleTapAction.edit.rawValue : SGSimpleSettings.MessageDoubleTapAction.default.rawValue
         case .wideChannelPosts:
             SGSimpleSettings.shared.wideChannelPosts = value
         case .forceEmojiTab:
@@ -589,6 +750,35 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
                 for value in SGSimpleSettings.DownloadSpeedBoostValues.allCases {
                     options.append(SGOneFromManyOption(title: i18n("Settings.DownloadsBoost.\(value.rawValue)", presentationData.strings.baseLanguageCode), isSelected: SGSimpleSettings.shared.downloadSpeedBoost == value.rawValue, action: {
                         setAction(value.rawValue)
+                    }))
+                }
+            case .doubleTapIncoming, .doubleTapOutgoing:
+                // MARK: DarkGram
+                let isIncoming = setting == .doubleTapIncoming
+                for action in SGSimpleSettings.MessageDoubleTapAction.available(incoming: isIncoming) {
+                    items.append(ActionSheetButtonItem(title: i18n("Settings.Gestures.Action." + action.rawValue, presentationData.strings.baseLanguageCode), color: .accent, action: { [weak actionSheet] in
+                        actionSheet?.dismissAnimated()
+                        if isIncoming {
+                            SGSimpleSettings.shared.messageDoubleTapActionIncoming = action.rawValue
+                        } else {
+                            SGSimpleSettings.shared.messageDoubleTapActionOutgoing = action.rawValue
+                        }
+                        simplePromise.set(true)
+                    }))
+                }
+            case .ghostScheduleFrom, .ghostScheduleTo:
+                // 24 plain hour choices: a time picker would need its own controller for a
+                // value that only ever has 24 possibilities.
+                let isFrom = setting == .ghostScheduleFrom
+                for hour in Int32(0) ..< Int32(24) {
+                    items.append(ActionSheetButtonItem(title: String(format: "%02d:00", hour), color: .accent, action: { [weak actionSheet] in
+                        actionSheet?.dismissAnimated()
+                        if isFrom {
+                            SGSimpleSettings.shared.ghostScheduleFromHour = hour
+                        } else {
+                            SGSimpleSettings.shared.ghostScheduleToHour = hour
+                        }
+                        simplePromise.set(true)
                     }))
                 }
             case .bottomTabStyle:
@@ -686,7 +876,24 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
         guard let context else {
             return
         }
+        let currentLang = context.sharedContext.currentPresentationData.with({ $0 }).strings.baseLanguageCode
         switch (link) {
+            case .moreFeatures:
+                pushControllerImpl?(sgProController(context: context))
+            case .exportSettings:
+                darkGramExportSettings(context: context, lang: currentLang)
+            case .importSettings:
+                darkGramImportSettings(context: context, lang: currentLang)
+            case .diagnostics:
+                darkGramShowDiagnostics(lang: currentLang)
+            case .privacyAudit:
+                darkGramShowPrivacyAudit(context: context, lang: currentLang)
+            case .connectionInfo:
+                darkGramShowConnectionInfo(context: context, lang: currentLang)
+            case .blockedDomains:
+                darkGramEditBlockedDomains(lang: currentLang)
+            case .securityLog:
+                darkGramShowSecurityLog(lang: currentLang)
             case .languageSettings:
                 pushControllerImpl?(context.sharedContext.makeLocalizationListController(context: context))
             case .contentSettings:
@@ -724,7 +931,7 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
         
         let entries = SGControllerEntries(presentationData: presentationData, callListSettings: callListSettings, experimentalUISettings: experimentalUISettings, appConfiguration: appConfiguration, nameColors: PeerNameColors.with(availableReplyColors: availableReplyColors, availableProfileColors: availableProfileColors), state: state)
         
-        let controllerState = ItemListControllerState(presentationData: ItemListPresentationData(presentationData), title: .text("Swiftgram"), leftNavigationButton: nil, rightNavigationButton: nil, backNavigationButton: ItemListBackButton(title: presentationData.strings.Common_Back))
+        let controllerState = ItemListControllerState(presentationData: ItemListPresentationData(presentationData), title: .text("DarkGram"), leftNavigationButton: nil, rightNavigationButton: nil, backNavigationButton: ItemListBackButton(title: presentationData.strings.Common_Back))
         
         // TODO(swiftgram): focusOnItemTag support
         /* var index = 0

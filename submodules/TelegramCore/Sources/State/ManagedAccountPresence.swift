@@ -1,3 +1,4 @@
+import SGSimpleSettings
 import Foundation
 internal import TelegramApi
 import Postbox
@@ -6,6 +7,21 @@ import MtProtoKit
 
 private typealias SignalKitTimer = SwiftSignalKit.Timer
 
+
+// MARK: DarkGram
+/// Re-asserts offline right after activity the server reads as coming online.
+///
+/// Sending a message flips the account online server-side the instant it lands, and the
+/// periodic heartbeat would not correct that until its next tick. Everyone watching saw the
+/// account online for that whole window -- and kept seeing it until their own client
+/// refreshed the chat, which is why it looked like the status was stuck rather than delayed.
+/// Firing the correction on the send's completion closes the window to one round trip.
+func darkGramReassertOffline(network: Network) {
+    guard SGSimpleSettings.shared.isGhostModeActive else {
+        return
+    }
+    let _ = network.request(Api.functions.account.updateStatus(offline: .boolTrue)).start()
+}
 
 private final class AccountPresenceManagerImpl {
     private let queue: Queue
@@ -43,9 +59,20 @@ private final class AccountPresenceManagerImpl {
     }
     
     private func updatePresence(_ isOnline: Bool) {
+        // MARK: DarkGram - ghost mode reports offline while the app is in use.
+        //
+        // The earlier attempt suppressed the online announcement and stopped the heartbeat with
+        // it, which failed in practice: updatePresence runs only when the online state itself
+        // changes, and toggling ghost mode is not such a change. Turning it on while already
+        // online left the server believing you were online, with nothing scheduled to correct it.
+        //
+        // Keeping the heartbeat alive fixes both directions. Every 30 seconds it re-asserts the
+        // current answer, so enabling ghost mode pushes "offline" without waiting for the app to
+        // background, and disabling it restores presence just as quickly.
+        let darkGramGhost = SGSimpleSettings.shared.isGhostModeActive
         let request: Signal<Api.Bool, MTRpcError>
         if isOnline {
-            let timer = SignalKitTimer(timeout: 30.0, repeat: false, completion: { [weak self] in
+            let timer = SignalKitTimer(timeout: darkGramGhost ? 10.0 : 30.0, repeat: false, completion: { [weak self] in
                 guard let strongSelf = self else {
                     return
                 }
@@ -53,7 +80,7 @@ private final class AccountPresenceManagerImpl {
             }, queue: self.queue)
             self.onlineTimer = timer
             timer.start()
-            request = self.network.request(Api.functions.account.updateStatus(offline: .boolFalse))
+            request = self.network.request(Api.functions.account.updateStatus(offline: darkGramGhost ? .boolTrue : .boolFalse))
         } else {
             self.onlineTimer?.invalidate()
             self.onlineTimer = nil

@@ -255,6 +255,8 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
     var nativeWindow: (UIWindow & WindowHost)?
     var mainWindow: Window1!
     private var statusBarHost: ApplicationStatusBarHost?
+    // MARK: DarkGram - the blur laid over the window while the app is not active.
+    private var darkGramPrivacyCover: UIView?
     private var dataImportSplash: LegacyDataImportSplash?
     private var memoryUsageOverlayView: UILabel?
     
@@ -276,6 +278,8 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
     private var contextValue: AuthorizedApplicationContext?
     private let context = Promise<AuthorizedApplicationContext?>()
     private let contextDisposable = MetaDisposable()
+    // MARK: DarkGram - keyword watch subscription, replaced whenever the account changes.
+    private let darkGramKeywordDisposable = MetaDisposable()
     
     private var authContextValue: UnauthorizedApplicationContext?
     private let authContext = Promise<UnauthorizedApplicationContext?>()
@@ -360,6 +364,10 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
     private var recaptchaClientsBySiteKey: [String: Promise<RecaptchaClient>] = [:]
         
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        // MARK: DarkGram - record that a run started, so the next launch can tell whether
+        // this one ended cleanly. First statement on purpose: anything below may be what fails.
+        DarkGramDiagnostics.shared.begin()
+
         precondition(!testIsLaunched)
         testIsLaunched = true
         NSLog("[SG.Launch] didFinishLaunching") // MARK: Swiftgram
@@ -1054,31 +1062,23 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
                 icons.append(PresentationAppIcon(name: "PremiumBlack", imageName: "PremiumBlack", isPremium: true))
                 
                 
-                // MARK: Swiftgram
+                // MARK: DarkGram - distinct artwork per icon, not one shape recoloured.
                 icons = [
-                    PresentationAppIcon(name: "SGDefault", imageName: "SGDefault", isDefault: true),
-                    PresentationAppIcon(name: "SGBlack", imageName: "SGBlack"),
-                    PresentationAppIcon(name: "SGLegacy", imageName: "SGLegacy"),
-                    PresentationAppIcon(name: "SGInverted", imageName: "SGInverted"),
-                    PresentationAppIcon(name: "SGWhite", imageName: "SGWhite"),
-                    PresentationAppIcon(name: "SGNight", imageName: "SGNight"),
-                    PresentationAppIcon(name: "SGSky", imageName: "SGSky"),
-                    PresentationAppIcon(name: "SGTitanium", imageName: "SGTitanium"),
-                    PresentationAppIcon(isSGPro: true, name: "SGPro", imageName: "SGPro"),
-                    PresentationAppIcon(isSGPro: true, name: "SGDay", imageName: "SGDay"),
-                    PresentationAppIcon(isSGPro: true, name: "SGGold", imageName: "SGGold"),
-                    SGSimpleSettings.shared.duckyAppIconAvailable ? PresentationAppIcon(isSGPro: true, name: "SGDucky", imageName: "SGDucky") : PresentationAppIcon(name: "", imageName: ""), // Empty
-                    PresentationAppIcon(name: "SGNeon", imageName: "SGNeon"),
-                    PresentationAppIcon(name: "SGNeonBlue", imageName: "SGNeonBlue"),
-                    PresentationAppIcon(name: "SGGlass", imageName: "SGGlass"),
-                    PresentationAppIcon(name: "SGSparkling", imageName: "SGSparkling"),
+                    PresentationAppIcon(name: "DGPlane", imageName: "DGPlane", isDefault: true),
+                    PresentationAppIcon(name: "DGSkull", imageName: "DGSkull"),
+                    PresentationAppIcon(name: "DGTerm", imageName: "DGTerm"),
+                    PresentationAppIcon(name: "DGEye", imageName: "DGEye"),
+                    PresentationAppIcon(name: "DGLock", imageName: "DGLock"),
+                    PresentationAppIcon(name: "DGGhost", imageName: "DGGhost"),
+                    PresentationAppIcon(name: "DGChip", imageName: "DGChip"),
+                    PresentationAppIcon(name: "DGKey", imageName: "DGKey"),
+                    PresentationAppIcon(name: "DGShield", imageName: "DGShield"),
+                    PresentationAppIcon(name: "DGSignal", imageName: "DGSignal"),
+                    PresentationAppIcon(name: "DGBug", imageName: "DGBug"),
+                    PresentationAppIcon(name: "DGMask", imageName: "DGMask"),
+                    PresentationAppIcon(name: "DGPrint", imageName: "DGPrint"),
                 ]
 
-                if Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt" {
-                    icons.append(PresentationAppIcon(name: "SGBeta", imageName: "SGBeta"))
-                }
-                //
-                
                 return icons
             } else {
                 return []
@@ -1528,17 +1528,43 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
                     // MARK: Swiftgram
                     updateSGWebSettingsInteractivelly(context: context.context)
                     updateSGGHSettingsInteractivelly(context: context.context)
+
+                    // MARK: DarkGram - raise a local notification when a watched keyword appears.
+                    // The signal fires for muted chats too, which is the point: a keyword watch
+                    // exists precisely to surface something from a channel you keep silent.
+                    self.darkGramKeywordDisposable.set((context.context.account.stateManager.darkGramKeywordMessages
+                    |> deliverOnMainQueue).start(next: { matchedMessages in
+                        for matchedMessage in matchedMessages {
+                            let content = UNMutableNotificationContent()
+                            if let peer = matchedMessage.peers[matchedMessage.id.peerId] {
+                                content.title = EnginePeer(peer).compactDisplayTitle
+                            } else {
+                                content.title = "DarkGram"
+                            }
+                            content.body = matchedMessage.text
+                            // A watch word should not sound like every other message.
+                            if SGSimpleSettings.shared.keywordAlertSound {
+                                content.sound = .defaultCritical
+                            } else {
+                                content.sound = .default
+                            }
+                            // Deterministic identifier: re-delivering the same message replaces the
+                            // pending notification instead of stacking duplicates.
+                            let identifier = "darkgram.keyword.\(matchedMessage.id.peerId.toInt64()).\(matchedMessage.id.id)"
+                            UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: identifier, content: content, trigger: nil), withCompletionHandler: nil)
+                        }
+                    }))
                     let _ = (context.context.sharedContext.presentationData.start(next: { presentationData in
                         SGLocalizationManager.shared.downloadLocale(presentationData.strings.baseLanguageCode)
                     }))
-                    if #available(iOS 13.0, *) {
-                        let _ = Task {
-                            let primaryContext = await self.getPrimaryContext(anyContext: context.context)
-                            SGLogger.shared.log("SGIAP", "Verifying Status \(primaryContext.sharedContext.immediateSGStatus.status) for: \(primaryContext.account.peerId.id._internalGetInt64Value())")
-                            let _ = await self.fetchSGStatus(primaryContext: primaryContext)
-                        }
-                    }
-                    //
+                    // MARK: DarkGram - Pro is unlocked locally (SGStatus.default == 2).
+                    // The remote status sync below would overwrite it on every launch, so it is disabled.
+                    // if #available(iOS 13.0, *) {
+                    //     let _ = Task {
+                    //         let primaryContext = await self.getPrimaryContext(anyContext: context.context)
+                    //         let _ = await self.fetchSGStatus(primaryContext: primaryContext)
+                    //     }
+                    // }
                     
                 }))
             } else {
@@ -2135,6 +2161,16 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         self.isActiveValue = false
         self.isActivePromise.set(false)
         self.clearNotificationsManager?.commitNow()
+
+        // MARK: DarkGram - the app switcher shows a snapshot taken right after this, and that
+        // snapshot is what anyone flipping through your apps sees. Cover it before it is taken.
+        if SGSimpleSettings.shared.privacyBlur, self.darkGramPrivacyCover == nil, let window = self.window {
+            let cover = UIVisualEffectView(effect: UIBlurEffect(style: .dark))
+            cover.frame = window.bounds
+            cover.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+            window.addSubview(cover)
+            self.darkGramPrivacyCover = cover
+        }
         
         if let navigationController = self.mainWindow.viewController as? NavigationController {
             for controller in navigationController.viewControllers {
@@ -2159,6 +2195,8 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
     }
 
     func handleDidEnterBackground() {
+        // MARK: DarkGram - a run that reaches here did not crash.
+        DarkGramDiagnostics.shared.markCleanExit()
         let _ = (self.sharedContextPromise.get()
         |> take(1)
         |> deliverOnMainQueue).start(next: { sharedApplicationContext in
@@ -2249,6 +2287,11 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
     }
 
     func handleDidBecomeActive() {
+        // MARK: DarkGram - removed unconditionally, so switching the setting off while a cover
+        // is up can never leave the window blurred.
+        self.darkGramPrivacyCover?.removeFromSuperview()
+        self.darkGramPrivacyCover = nil
+
         self.isInForegroundValue = true
         self.isInForegroundPromise.set(true)
         self.isActiveValue = true
@@ -2278,6 +2321,8 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
     }
     
     func applicationWillTerminate(_ application: UIApplication) {
+        // MARK: DarkGram - a run that reaches here did not crash.
+        DarkGramDiagnostics.shared.markCleanExit()
         Logger.shared.log("App \(self.episodeId)", "terminating")
     }
     

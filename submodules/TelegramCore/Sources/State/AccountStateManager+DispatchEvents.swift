@@ -1,3 +1,4 @@
+import SGSimpleSettings
 import Foundation
 import Postbox
 import SwiftSignalKit
@@ -24,6 +25,28 @@ extension AccountStateManager.Impl {
             }
         }
         
+        let darkGramKeywords = SGSimpleSettings.shared.notifyKeywords.filter({ !$0.isEmpty })
+        if !darkGramKeywords.isEmpty {
+            let darkGramIncomingIds = events.addedIncomingMessageIds
+            let _ = (self.postbox.transaction { transaction -> [Message] in
+                var matched: [Message] = []
+                for id in darkGramIncomingIds {
+                    guard let message = transaction.getMessage(id), !message.text.isEmpty else {
+                        continue
+                    }
+                    let loweredText = message.text.lowercased()
+                    if darkGramKeywords.contains(where: { loweredText.contains($0.lowercased()) }) {
+                        matched.append(message)
+                    }
+                }
+                return matched
+            }
+            |> deliverOn(self.queue)).start(next: { [weak self] matched in
+                if let strongSelf = self, !matched.isEmpty {
+                    strongSelf.darkGramKeywordMessagesPipe.putNext(matched)
+                }
+            })
+        }
         self.eventHub.dispatch(events, completed: completed)
     }
 }

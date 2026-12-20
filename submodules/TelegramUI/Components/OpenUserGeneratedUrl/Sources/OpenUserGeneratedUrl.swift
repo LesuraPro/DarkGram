@@ -12,6 +12,8 @@ import AlertComponent
 import AlertCheckComponent
 import AlertWebpagePreviewComponent
 import UrlHandling
+import SGSimpleSettings
+import SGStrings
 
 public func openUserGeneratedUrl(
     context: AccountContext,
@@ -32,9 +34,40 @@ public func openUserGeneratedUrl(
 ) -> Disposable {
     var concealed = concealed
 
+    // MARK: DarkGram - drop identifying query parameters before the link is resolved,
+    // shown in the confirmation, or opened. One seam covers all three.
+    let url = darkGramStripTrackingParameters(url)
+
     var presentationData = context.sharedContext.currentPresentationData.with { $0 }
     if forceDark {
         presentationData = presentationData.withUpdated(theme: defaultDarkColorPresentationTheme)
+    }
+
+    // MARK: DarkGram - read the address before anything is resolved or opened. A blocked domain
+    // stops here; anything else suspicious forces the confirmation below, with the reason in it.
+    let darkGramLang = presentationData.strings.baseLanguageCode
+    let darkGramLink = darkGramInspectLink(url)
+    if let darkGramLink, darkGramLink.isBlocked {
+        DarkGramSecurityLog.shared.append(kind: "blockedLink", detail: darkGramLink.host)
+        let blockedController = AlertScreen(
+            content: [
+                AnyComponentWithIdentity(id: "title", component: AnyComponent(AlertTitleComponent(title: i18n("LinkCheck.Blocked.Title", darkGramLang)))),
+                AnyComponentWithIdentity(id: "text", component: AnyComponent(AlertTextComponent(
+                    content: .plain(i18n("LinkCheck.Blocked.Text", darkGramLang) + "\n" + darkGramLink.host),
+                    alignment: .center
+                )))
+            ],
+            actions: [
+                .init(title: presentationData.strings.Common_OK)
+            ],
+            updatedPresentationData: (presentationData, context.sharedContext.presentationData)
+        )
+        present(blockedController)
+        return EmptyDisposable
+    }
+    let darkGramWarnings = darkGramLink?.warnings ?? []
+    if let darkGramLink, !darkGramWarnings.isEmpty {
+        DarkGramSecurityLog.shared.append(kind: "suspiciousLink", detail: darkGramLink.host + " (" + darkGramWarnings.map({ $0.rawValue }).joined(separator: ", ") + ")")
     }
 
     let openImpl: () -> Disposable = {
@@ -115,10 +148,10 @@ public func openUserGeneratedUrl(
         }
     }
 
-    if concealed && !skipConcealedAlert {
+    if (concealed && !skipConcealedAlert) || !darkGramWarnings.isEmpty {
         // For a login part the prompt shows the host the link really opens. The external-URL opener asks about such
         // a link as well, so accepting it here tells the opener it has been confirmed.
-        let displayUrl = loginPartUrl.map { urlRemovingLoginPart($0).absoluteString } ?? parsedString
+        let displayUrl = darkGramWarnings.map { "• " + i18n("LinkCheck.Warning." + $0.rawValue, darkGramLang) + "\n" }.joined() + ( loginPartUrl.map { urlRemovingLoginPart($0).absoluteString } ?? parsedString)
 
         let disposable = MetaDisposable()
         let checkState = concealedAlertOption.map { _ in AlertCheckComponent.ExternalState() }

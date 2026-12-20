@@ -1,3 +1,4 @@
+import SGSimpleSettings
 import Foundation
 import Postbox
 import SwiftSignalKit
@@ -274,21 +275,77 @@ extension ReplayContext {
     }
     
     func applyDeleteMessagesWithGlobalIds(_ ids: [Int32]) {
+        var globalIdsToDelete = ids
+        // MARK: DarkGram
+        // One-time media is removed by the server when its timer expires, not by our
+        // local autoremove, so keeping it has to survive this path too. Otherwise the
+        // setting only defends against the local timer and the message still vanishes.
+        if SGSimpleSettings.shared.keepDeletedMessages || SGSimpleSettings.shared.keepOneTimeMedia {
+            let deletedAt = Int32(CFAbsoluteTimeGetCurrent() + NSTimeIntervalSince1970)
+            var keptGlobalIds = Set<Int32>()
+            for globalId in ids {
+                // Resolved one at a time: the bulk lookup returns message ids without
+                // saying which global id each came from, and we need that pairing.
+                guard let messageId = transaction.messageIdsForGlobalIds([globalId]).first,
+                      let existingMessage = transaction.getMessage(messageId),
+                      existingMessage.flags.contains(.Incoming) else {
+                    continue
+                }
+                guard SGSimpleSettings.shared.keepDeletedMessages
+                    || existingMessage.containsSecretMedia else {
+                    continue
+                }
+                keptGlobalIds.insert(globalId)
+                if existingMessage.attributes.contains(where: { $0 is DarkGramDeletedMessageAttribute }) {
+                    continue
+                }
+                transaction.updateMessage(messageId, update: { currentMessage in
+                    return .update(StoreMessage(updating: currentMessage, attributes: currentMessage.attributes + [DarkGramDeletedMessageAttribute(deletedAt: deletedAt)], tags: currentMessage.tags))
+                })
+            }
+            globalIdsToDelete = ids.filter({ !keptGlobalIds.contains($0) })
+        }
         var resourceIds: [MediaResourceId] = []
-        transaction.deleteMessagesWithGlobalIds(ids, forEachMedia: { media in
+        transaction.deleteMessagesWithGlobalIds(globalIdsToDelete, forEachMedia: { media in
             addMessageMediaResourceIdsToRemove(media: media, resourceIds: &resourceIds)
         })
         if !resourceIds.isEmpty {
             let _ = mediaBox.removeCachedResources(Array(Set(resourceIds)), force: true).start()
         }
-        deletedMessageIds.append(contentsOf: ids.map { .global($0) })
+        deletedMessageIds.append(contentsOf: globalIdsToDelete.map { .global($0) })
     }
     
     func applyDeleteMessages(_ ids: [MessageId]) {
-        _internal_deleteMessages(transaction: transaction, mediaBox: mediaBox, ids: ids, manualAddMessageThreadStatsDifference: { id, add, remove in
+        var idsToDelete = ids
+        // MARK: DarkGram
+        // One-time media is removed by the server when its timer expires, not by our
+        // local autoremove, so keeping it has to survive this path too. Otherwise the
+        // setting only defends against the local timer and the message still vanishes.
+        if SGSimpleSettings.shared.keepDeletedMessages || SGSimpleSettings.shared.keepOneTimeMedia {
+            let deletedAt = Int32(CFAbsoluteTimeGetCurrent() + NSTimeIntervalSince1970)
+            var keptIds = Set<MessageId>()
+            for id in ids {
+                guard let existingMessage = transaction.getMessage(id), existingMessage.flags.contains(.Incoming) else {
+                    continue
+                }
+                guard SGSimpleSettings.shared.keepDeletedMessages
+                    || existingMessage.containsSecretMedia else {
+                    continue
+                }
+                keptIds.insert(id)
+                if existingMessage.attributes.contains(where: { $0 is DarkGramDeletedMessageAttribute }) {
+                    continue
+                }
+                transaction.updateMessage(id, update: { currentMessage in
+                    return .update(StoreMessage(updating: currentMessage, attributes: currentMessage.attributes + [DarkGramDeletedMessageAttribute(deletedAt: deletedAt)], tags: currentMessage.tags))
+                })
+            }
+            idsToDelete = ids.filter { !keptIds.contains($0) }
+        }
+        _internal_deleteMessages(transaction: transaction, mediaBox: mediaBox, ids: idsToDelete, manualAddMessageThreadStatsDifference: { id, add, remove in
             self.addMessageThreadStatsDifference(threadKey: id, remove: remove, addedMessagePeer: nil, addedMessageId: nil, isOutgoing: false)
         })
-        deletedMessageIds.append(contentsOf: ids.map { .messageId($0) })
+        deletedMessageIds.append(contentsOf: idsToDelete.map { .messageId($0) })
     }
     
     func applyUpdateMinAvailableMessage(_ id: MessageId) {

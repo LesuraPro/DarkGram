@@ -213,6 +213,9 @@ public final class AccountStateManager {
         /// operation. Built in `init` and held only here, so it lives exactly as long as this Impl.
         let eventHub: AccountStateEventHub
         
+        let darkGramKeywordMessagesPipe = ValuePipe<[Message]>()
+        public var darkGramKeywordMessages: Signal<[Message], NoError> { darkGramKeywordMessagesPipe.signal() }
+
         public var notificationMessages: Signal<[([Message], PeerGroupId, Bool, MessageHistoryThreadData?)], NoError> {
             return self.eventHub.notificationMessages
         }
@@ -958,6 +961,12 @@ public final class AccountStateManager {
         }
     }
     
+    public var darkGramKeywordMessages: Signal<[Message], NoError> {
+        return self.impl.signalWith { impl, subscriber in
+            return impl.darkGramKeywordMessages.start(next: subscriber.putNext, error: subscriber.putError, completed: subscriber.putCompletion)
+        }
+    }
+
     public var notificationMessages: Signal<[([Message], PeerGroupId, Bool, MessageHistoryThreadData?)], NoError> {
         return self.impl.signalWith { impl, subscriber in
             return impl.notificationMessages.start(next: subscriber.putNext, error: subscriber.putError, completed: subscriber.putCompletion)

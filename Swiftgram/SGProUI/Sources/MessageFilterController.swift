@@ -38,6 +38,39 @@ struct MessageFilterKeywordInputView: View {
     }
 }
 
+public extension SGKeywordListKind {
+    var sgTitleKey: String {
+        switch self {
+        case .filter: return "MessageFilter.Title"
+        case .notify: return "NotifyKeywords.Title"
+        case .quickReplies: return "QuickReplies.Title"
+        }
+    }
+    var sgSubtitleKey: String {
+        switch self {
+        case .filter: return "MessageFilter.SubTitle"
+        case .notify: return "NotifyKeywords.SubTitle"
+        case .quickReplies: return "QuickReplies.SubTitle"
+        }
+    }
+}
+
+public enum SGKeywordListKind {
+    case filter
+    case notify
+    case quickReplies
+}
+
+extension SGKeywordListKind {
+    fileprivate var storage: ReferenceWritableKeyPath<SGSimpleSettings, [String]> {
+        switch self {
+        case .filter: return \.messageFilterKeywords
+        case .notify: return \.notifyKeywords
+        case .quickReplies: return \.quickReplies
+        }
+    }
+}
+
 private final class MessageFilterEditing: NSObject, ObservableObject {
     @Published var editMode: EditMode = .inactive
     weak var controller: ViewController?
@@ -66,16 +99,18 @@ struct MessageFilterView: View {
     let context: AccountContext
     
     @State private var newKeyword: String = ""
+    private let kind: SGKeywordListKind
     @State private var keywords: [String] {
         didSet {
-            SGSimpleSettings.shared.messageFilterKeywords = keywords
+            SGSimpleSettings.shared[keyPath: kind.storage] = keywords
         }
     }
     
-    fileprivate init(editing: MessageFilterEditing, context: AccountContext) {
+    fileprivate init(editing: MessageFilterEditing, context: AccountContext, kind: SGKeywordListKind) {
+        self.kind = kind
         self.editing = editing
         self.context = context
-        _keywords = State(initialValue: SGSimpleSettings.shared.messageFilterKeywords)
+        _keywords = State(initialValue: SGSimpleSettings.shared[keyPath: kind.storage])
     }
     
     var bodyContent: some View {
@@ -87,11 +122,11 @@ struct MessageFilterView: View {
                             .font(.system(size: 50))
                             .foregroundColor(.secondary)
                         
-                        Text("MessageFilter.Title".i18n(lang))
+                        Text(kind.sgTitleKey.i18n(lang))
                             .font(.title)
                             .bold()
                         
-                        Text("MessageFilter.SubTitle".i18n(lang))
+                        Text(kind.sgSubtitleKey.i18n(lang))
                             .font(.body)
                             .foregroundColor(.secondary)
                             .multilineTextAlignment(.center)
@@ -124,7 +159,7 @@ struct MessageFilterView: View {
     var body: some View {
         bodyContent
             .environment(\.editMode, $editing.editMode)
-            .sgNavigationTitle("MessageFilter.Title".i18n(lang))
+            .sgNavigationTitle(kind.sgTitleKey.i18n(lang))
             .onAppear(perform: updateBarButton)
             .onChange(of: lang) { _ in updateBarButton() }
     }
@@ -160,15 +195,15 @@ struct MessageFilterView: View {
     }
 }
 
-public func sgMessageFilterController(context: AccountContext, presentationData: PresentationData? = nil) -> ViewController {
+public func sgMessageFilterController(context: AccountContext, presentationData: PresentationData? = nil, kind: SGKeywordListKind = .filter) -> ViewController {
     let presentationData = presentationData ?? context.sharedContext.currentPresentationData.with { $0 }
     let editing = MessageFilterEditing()
     let controller = SGSwiftUIController(
-        title: "MessageFilter.Title".i18n(presentationData.strings.baseLanguageCode),
+        title: kind.sgTitleKey.i18n(presentationData.strings.baseLanguageCode),
         presentationData: presentationData,
         presentationDataSignal: context.sharedContext.presentationData
     ) {
-        MessageFilterView(editing: editing, context: context)
+        MessageFilterView(editing: editing, context: context, kind: kind)
     }
     editing.controller = controller
     editing.strings = presentationData.strings

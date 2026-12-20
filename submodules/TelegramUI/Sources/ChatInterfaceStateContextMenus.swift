@@ -18,6 +18,8 @@ import SaveToCameraRoll
 import PresentationDataUtils
 import TelegramPresentationData
 import TelegramStringFormatting
+import TextFormat
+import PromptUI
 import UndoUI
 import ShimmerEffect
 import AnimatedAvatarSetNode
@@ -743,7 +745,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
                     }
                 }
             } else if let image = media as? TelegramMediaImage {
-                if !messages[0].containsSecretMedia {
+                if !messages[0].darkGramTreatAsProtectedMedia {
                     loadCopyMediaResource = largestImageRepresentation(image.representations)?.resource
                 }
             } else if let dice = media as? TelegramMediaDice {
@@ -1517,7 +1519,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
             }
         }
         
-        if resourceAvailable, !message.containsSecretMedia && !isCopyProtected {
+        if resourceAvailable, !message.darkGramTreatAsProtectedMedia && !isCopyProtected {
             var mediaReference: AnyMediaReference?
             var isVideo = false
             for media in message.effectiveMedia {
@@ -1596,7 +1598,169 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
         } else {
             sgActions.append(showJsonAction)
         }
-        //
+
+        // MARK: DarkGram - previous versions of an edited message. The entry only appears when
+        // revisions were actually recorded, so it stays out of the way on untouched messages.
+        if let darkGramEditHistory = message.darkGramEditHistoryAttribute, !darkGramEditHistory.texts.isEmpty {
+            let darkGramLang = chatPresentationInterfaceState.strings.baseLanguageCode
+            let showEditHistoryAction: ContextMenuItem = .action(ContextMenuActionItem(text: i18n("ContextMenu.EditHistory", darkGramLang), icon: { theme in
+                return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Settings"), color: theme.actionSheet.primaryTextColor)
+            }, action: { _, f in
+                let dateTimeFormat = chatPresentationInterfaceState.dateTimeFormat
+                var revisionLines: [String] = []
+                for (index, revisionText) in darkGramEditHistory.texts.enumerated() {
+                    let revisionTimestamp = index < darkGramEditHistory.timestamps.count ? darkGramEditHistory.timestamps[index] : 0
+                    revisionLines.append(stringForMessageTimestamp(timestamp: revisionTimestamp, dateTimeFormat: dateTimeFormat) + "\n" + revisionText)
+                }
+                revisionLines.append(i18n("ContextMenu.EditHistory.Current", darkGramLang) + "\n" + message.text)
+                controllerInteraction.presentController(textAlertController(
+                    context: context,
+                    title: i18n("ContextMenu.EditHistory", darkGramLang),
+                    text: revisionLines.joined(separator: "\n" + "\n"),
+                    actions: [TextAlertAction(type: .defaultAction, title: chatPresentationInterfaceState.strings.Common_OK, action: {})]
+                ), nil)
+                f(.default)
+            }))
+            sgActions.append(showEditHistoryAction)
+        }
+
+        // MARK: DarkGram - the hash of an attached file, for checking it without opening it.
+        if let darkGramFile = message.media.first(where: { $0 is TelegramMediaFile }) as? TelegramMediaFile, darkGramCanShowFileHash(darkGramFile) {
+            let fileHashAction: ContextMenuItem = .action(ContextMenuActionItem(text: "SHA-256", icon: { theme in
+                return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Settings"), color: theme.actionSheet.primaryTextColor)
+            }, action: { _, f in
+                darkGramShowFileHash(controllerInteraction: controllerInteraction, chatPresentationInterfaceState: chatPresentationInterfaceState, context: context, file: darkGramFile)
+                f(.default)
+            }))
+            sgActions.append(fileHashAction)
+        }
+
+        // MARK: DarkGram - give the message author a local name. Purely local: the contact's
+        // real name on the server is untouched, and the alias replaces it everywhere a title
+        // is drawn because both display-title accessors consult it.
+        if let darkGramAuthor = message.author, darkGramAuthor.id != context.account.peerId {
+            let darkGramAliasLang = chatPresentationInterfaceState.strings.baseLanguageCode
+            let setAliasAction: ContextMenuItem = .action(ContextMenuActionItem(text: i18n("ContextMenu.SetAlias", darkGramAliasLang), icon: { theme in
+                return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Settings"), color: theme.actionSheet.primaryTextColor)
+            }, action: { _, f in
+                let darkGramPeerId = darkGramAuthor.id.toInt64()
+                controllerInteraction.presentController(promptController(
+                    context: context,
+                    text: i18n("ContextMenu.SetAlias", darkGramAliasLang),
+                    subtitle: i18n("ContextMenu.SetAlias.Subtitle", darkGramAliasLang),
+                    value: SGSimpleSettings.shared.contactAlias(forPeerId: darkGramPeerId) ?? "",
+                    placeholder: EnginePeer(darkGramAuthor).compactDisplayTitle,
+                    characterLimit: 64,
+                    apply: { newAlias in
+                        // A nil value means the prompt was cancelled; an empty one means clear.
+                        guard let newAlias = newAlias else {
+                            return
+                        }
+                        SGSimpleSettings.shared.setContactAlias(newAlias, forPeerId: darkGramPeerId)
+                    }
+                ), nil)
+                f(.default)
+            }))
+            sgActions.append(setAliasAction)
+        }
+
+        // MARK: DarkGram - a private note about the author, alongside the alias. Same storage
+        // shape, same prompt; the two answer different questions -- what to call them, and who
+        // they are.
+        if let darkGramNoteAuthor = message.author, darkGramNoteAuthor.id != context.account.peerId {
+            let darkGramNoteLang = chatPresentationInterfaceState.strings.baseLanguageCode
+            let noteAction: ContextMenuItem = .action(ContextMenuActionItem(text: i18n("ContextMenu.ContactNote", darkGramNoteLang), icon: { theme in
+                return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Settings"), color: theme.actionSheet.primaryTextColor)
+            }, action: { _, f in
+                let darkGramNotePeerId = darkGramNoteAuthor.id.toInt64()
+                controllerInteraction.presentController(promptController(
+                    context: context,
+                    text: i18n("ContextMenu.ContactNote", darkGramNoteLang),
+                    subtitle: i18n("ContextMenu.ContactNote.Subtitle", darkGramNoteLang),
+                    value: SGSimpleSettings.shared.contactNote(forPeerId: darkGramNotePeerId) ?? "",
+                    placeholder: EnginePeer(darkGramNoteAuthor).compactDisplayTitle,
+                    characterLimit: 500,
+                    apply: { newNote in
+                        guard let newNote = newNote else {
+                            return
+                        }
+                        SGSimpleSettings.shared.setContactNote(newNote, forPeerId: darkGramNotePeerId)
+                    }
+                ), nil)
+                f(.default)
+            }))
+            sgActions.append(noteAction)
+        }
+
+        // MARK: DarkGram - ghost this one chat, independently of the global switch.
+        if let darkGramGhostPeer = chatPresentationInterfaceState.renderedPeer?.peer {
+            let darkGramGhostLang = chatPresentationInterfaceState.strings.baseLanguageCode
+            let darkGramGhostPeerId = darkGramGhostPeer.id.toInt64()
+            let isGhosted = SGSimpleSettings.shared.perChatGhostPeerIds.contains(String(darkGramGhostPeerId))
+            let ghostAction: ContextMenuItem = .action(ContextMenuActionItem(text: i18n(isGhosted ? "ContextMenu.UnghostChat" : "ContextMenu.GhostChat", darkGramGhostLang), icon: { theme in
+                return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Settings"), color: theme.actionSheet.primaryTextColor)
+            }, action: { _, f in
+                SGSimpleSettings.shared.setPerChatGhost(!isGhosted, forPeerId: darkGramGhostPeerId)
+                f(.default)
+            }))
+            sgActions.append(ghostAction)
+        }
+
+        // MARK: DarkGram - export this chat. Placed on the message menu because that is where
+        // you already are when you decide you want the history out of the app.
+        if let darkGramExportPeer = chatPresentationInterfaceState.renderedPeer?.peer {
+            let darkGramExportLang = chatPresentationInterfaceState.strings.baseLanguageCode
+            let exportAction: ContextMenuItem = .action(ContextMenuActionItem(text: i18n("ContextMenu.ExportChat", darkGramExportLang), icon: { theme in
+                return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Settings"), color: theme.actionSheet.primaryTextColor)
+            }, action: { _, f in
+                darkGramExportChat(
+                    controllerInteraction: controllerInteraction,
+                    chatPresentationInterfaceState: chatPresentationInterfaceState,
+                    context: context,
+                    peerId: darkGramExportPeer.id,
+                    chatTitle: EnginePeer(darkGramExportPeer).compactDisplayTitle
+                )
+                f(.default)
+            }))
+            sgActions.append(exportAction)
+        }
+
+        // MARK: DarkGram - one summary covering both the contact relationship and what the
+        // cached history holds. It reuses the export walker, so the numbers describe exactly
+        // the same scope the export writes out.
+        if let darkGramInfoPeer = chatPresentationInterfaceState.renderedPeer?.peer {
+            let darkGramInfoLang = chatPresentationInterfaceState.strings.baseLanguageCode
+            let infoAction: ContextMenuItem = .action(ContextMenuActionItem(text: i18n("ContextMenu.ChatInfo", darkGramInfoLang), icon: { theme in
+                return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Settings"), color: theme.actionSheet.primaryTextColor)
+            }, action: { _, f in
+                darkGramShowChatInfo(
+                    controllerInteraction: controllerInteraction,
+                    chatPresentationInterfaceState: chatPresentationInterfaceState,
+                    context: context,
+                    peer: darkGramInfoPeer
+                )
+                f(.default)
+            }))
+            sgActions.append(infoAction)
+        }
+
+        // MARK: DarkGram - delete everything you sent here. Irreversible, so it is placed last
+        // and the confirmation names the exact count rather than asking in the abstract.
+        if let darkGramPurgePeer = chatPresentationInterfaceState.renderedPeer?.peer {
+            let darkGramPurgeLang = chatPresentationInterfaceState.strings.baseLanguageCode
+            let purgeAction: ContextMenuItem = .action(ContextMenuActionItem(text: i18n("BulkDelete.Title", darkGramPurgeLang), textColor: .destructive, icon: { theme in
+                return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Delete"), color: theme.actionSheet.destructiveActionTextColor)
+            }, action: { _, f in
+                darkGramDeleteOwnMessages(
+                    controllerInteraction: controllerInteraction,
+                    chatPresentationInterfaceState: chatPresentationInterfaceState,
+                    context: context,
+                    peerId: darkGramPurgePeer.id
+                )
+                f(.default)
+            }))
+            sgActions.append(purgeAction)
+        }
         
         var threadId: Int64?
         var threadMessageCount: Int = 0
@@ -2771,7 +2935,7 @@ func chatAvailableMessageActionsImpl(engine: TelegramEngine, accountPeerId: Engi
                     }
                 }
                 
-                if message.isCopyProtected() || message.containsSecretMedia {
+                if message.isCopyProtected() || message.darkGramTreatAsProtectedMedia {
                     isCopyProtected = true
                 }
                 
@@ -2892,7 +3056,7 @@ func chatAvailableMessageActionsImpl(engine: TelegramEngine, accountPeerId: Engi
                                 banPeer = nil
                             }
                         }
-                        if !message.containsSecretMedia && !isAction && !isShareProtected {
+                        if !message.darkGramTreatAsProtectedMedia && !isAction && !isShareProtected {
                             if message.id.peerId.namespace != Namespaces.Peer.SecretChat && !message.isCopyProtected() {
                                 if !(message.flags.isSending || message.flags.contains(.Failed)) {
                                     optionsMap[id]!.insert(.forward)
@@ -2908,7 +3072,7 @@ func chatAvailableMessageActionsImpl(engine: TelegramEngine, accountPeerId: Engi
                             }
                         }
                     } else if let group = peer as? TelegramGroup {
-                        if message.id.peerId.namespace != Namespaces.Peer.SecretChat && !message.containsSecretMedia {
+                        if message.id.peerId.namespace != Namespaces.Peer.SecretChat && !message.darkGramTreatAsProtectedMedia {
                             if !isAction && !message.isCopyProtected() && !isShareProtected {
                                 if !(message.flags.isSending || message.flags.contains(.Failed)) {
                                     optionsMap[id]!.insert(.forward)
@@ -2928,7 +3092,7 @@ func chatAvailableMessageActionsImpl(engine: TelegramEngine, accountPeerId: Engi
                             optionsMap[id]!.insert(.report)
                         }
                     } else if let user = peer as? TelegramUser {
-                        if !isScheduled && message.id.peerId.namespace != Namespaces.Peer.SecretChat && !message.containsSecretMedia && !isAction && !message.id.peerId.isReplies && !message.isCopyProtected() && !isShareProtected {
+                        if !isScheduled && message.id.peerId.namespace != Namespaces.Peer.SecretChat && !message.darkGramTreatAsProtectedMedia && !isAction && !message.id.peerId.isReplies && !message.isCopyProtected() && !isShareProtected {
                             if !(message.flags.isSending || message.flags.contains(.Failed)) {
                                 optionsMap[id]!.insert(.forward)
                             }

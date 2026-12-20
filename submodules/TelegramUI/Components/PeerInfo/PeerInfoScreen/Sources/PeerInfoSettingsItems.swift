@@ -207,9 +207,23 @@ func settingsItems(data: PeerInfoScreenData?, context: AccountContext, presentat
     }
     
     // MARK: Swiftgram
+    let hasNewSGFeatures = {
+        return false
+    }
+    let swiftgramLabel: PeerInfoScreenDisclosureItem.Label
+    if hasNewSGFeatures() {
+        swiftgramLabel = .titleBadge(presentationData.strings.Settings_New, presentationData.theme.list.itemAccentColor)
+    } else {
+        swiftgramLabel = .none
+    }
+
+    // MARK: DarkGram - one entry point. The former second row led to a screen named after a
+    // subscription that no longer exists here; its contents now hang off the DarkGram screen.
+    // sgWebSettings stays: the Telegram Gifts row further down reads it.
     let sgWebSettings = context.currentAppConfiguration.with({ $0 }).sgWebSettings
-    items[.swiftgram]!.append(contentsOf: sgPeerInfoSettingsItems(context: context, paymentsEnabled: sgWebSettings.global.paymentsEnabled, presentationData: presentationData, interaction: interaction))
-    //
+    items[.swiftgram]!.append(PeerInfoScreenDisclosureItem(id: 1, label: swiftgramLabel, text: "DarkGram", icon: PresentationResourcesSettings.swiftgram, action: {
+        interaction.openSettings(.swiftgram)
+    }))
 
     var appIndex = 1000
     if let settings = data.globalSettings {

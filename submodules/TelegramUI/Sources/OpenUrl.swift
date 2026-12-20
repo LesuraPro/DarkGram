@@ -148,6 +148,33 @@ func formattedConfirmationCode(_ code: Int) -> String {
     return result
 }
 
+// MARK: DarkGram
+/// Strips advertising and analytics parameters from http(s) links.
+///
+/// The parameter list and the rules live in TelegramCore, because this was written twice --
+/// once here and once for the link-opening confirmation -- and the two copies drifted: only
+/// one of them honoured the setting, so turning tracker removal off left it half on.
+private func darkGramStrippingTracking(from url: URL) -> URL {
+    let stripped = darkGramStripTrackingParameters(url.absoluteString)
+    guard stripped != url.absoluteString, let updated = URL(string: stripped) else {
+        return url
+    }
+    return updated
+}
+
+private func canonicalExternalUrl(from url: String) -> URL? {
+    var urlWithScheme = url
+    if !url.contains("://") && !url.hasPrefix("mailto:") {
+        urlWithScheme = "http://" + url
+    }
+    if let parsed = URL(string: urlWithScheme) {
+        return darkGramStrippingTracking(from: parsed)
+    } else if let encoded = (urlWithScheme as NSString).addingPercentEncoding(withAllowedCharacters: .urlQueryValueAllowed) {
+        return URL(string: encoded).map(darkGramStrippingTracking(from:))
+    }
+    return nil
+}
+
 private func makeResolvedUrlHandler(
     context: AccountContext,
     presentationData: PresentationData,

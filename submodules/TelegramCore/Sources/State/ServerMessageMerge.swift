@@ -1,3 +1,4 @@
+import SGSimpleSettings
 import Foundation
 import Postbox
 
@@ -10,6 +11,16 @@ func mergedServerMessageUpdate(previous previousMessage: Message, updated messag
     var updatedFlags = message.flags
     var updatedLocalTags = message.localTags
     var updatedAttributes = message.attributes
+    if SGSimpleSettings.shared.keepEditHistory {
+        var history = previousMessage.attributes.compactMap { $0 as? DarkGramEditHistoryAttribute }.first
+        if !previousMessage.text.isEmpty && previousMessage.text != message.text {
+            history = (history ?? DarkGramEditHistoryAttribute(texts: [], timestamps: [])).appending(text: previousMessage.text, timestamp: previousMessage.timestamp)
+        }
+        if let history {
+            updatedAttributes.removeAll { $0 is DarkGramEditHistoryAttribute }
+            updatedAttributes.append(history)
+        }
+    }
     if previousMessage.localTags.contains(.OutgoingLiveLocation) {
         updatedLocalTags.insert(.OutgoingLiveLocation)
     }

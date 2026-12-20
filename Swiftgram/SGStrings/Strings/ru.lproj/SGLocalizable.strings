@@ -18,7 +18,7 @@
 /* Example: Hide "All Chats" */
 "Settings.Folders.AllChatsHidden" = "Скрыть \"%@\"";
 "Settings.Folders.RememberLast" = "Открывать последнюю папку";
-"Settings.Folders.RememberLast.Notice" = "Swiftgram откроет последнюю использованную папку после перезапуска или переключения учетной записи";
+"Settings.Folders.RememberLast.Notice" = "DarkGram откроет последнюю использованную папку после перезапуска или переключения учетной записи";
 
 "Settings.Folders.CompactNames" = "Уменьшенные расстояния";
 "Settings.Folders.AllChatsTitle" = "Название \"Все чаты\"";
@@ -44,7 +44,7 @@
 /* Do not translate */
 "Settings.Translation.Backend.gtranslate" = "GTranslate";
 "Settings.Translation.Backend.system" = "Система";
-"Settings.Translation.Backend.Notice" = "Swiftgram будет использовать %@, если выбранный сервис перевода недоступен.";
+"Settings.Translation.Backend.Notice" = "DarkGram будет использовать %@, если выбранный сервис перевода недоступен.";
 
 "Settings.Transcription.Header" = "ГОЛОС В ТЕКСТ";
 "Settings.Transcription.Backend" = "Сервис";
@@ -52,7 +52,7 @@
 "Settings.Transcription.Backend.default" = "Telegram";
 /* Do not translate */
 "Settings.Transcription.Backend.apple" = "Apple";
-"Settings.Transcription.Backend.Notice" = "Swiftgram будет использовать %@, если выбранный сервис транскрипции недоступен.";
+"Settings.Transcription.Backend.Notice" = "DarkGram будет использовать %@, если выбранный сервис транскрипции недоступен.";
 
 "Stories.Warning.Author" = "Автор";
 "Stories.Warning.ViewStory" = "Просмотреть историю?";
@@ -101,7 +101,7 @@
 "Common.RestartRequired" = "Необходим перезапуск";
 "Common.RestartNow" = "Перезапустить Сейчас";
 "Common.OpenTelegram" = "Открыть Telegram";
-"Common.UseTelegramForPremium" = "Обратите внимание, что для получения Telegram Premium, вы должны использовать официальное приложение Telegram. Как только вы получите Telegram Premium, все его функции станут доступны в Swiftgram.";
+"Common.UseTelegramForPremium" = "Обратите внимание, что для получения Telegram Premium, вы должны использовать официальное приложение Telegram. Как только вы получите Telegram Premium, все его функции станут доступны в DarkGram.";
 "Common.UpdateOS" = "Требуется обновление iOS";
 "Common.KnowWhatYouDo" = "Пожалуйста, меняйте эти настройки только если вы знаете, что они делают.";
 
@@ -117,7 +117,7 @@
 "ContextMenu.SelectFromUser" = "Выбрать от Автора";
 
 "Settings.ContextMenu" = "КОНТЕКСТНОЕ МЕНЮ";
-"Settings.ContextMenu.Notice" = "Выключенные пункты будут доступны в подменю «Swiftgram».";
+"Settings.ContextMenu.Notice" = "Выключенные пункты будут доступны в подменю «DarkGram».";
 
 
 "Settings.ChatSwipeOptions" = "Опции чатов при свайпе";
@@ -144,7 +144,7 @@
 "Chat.Created.Label" = "дата создания";
 "Chat.Created.Copied" = "Дата создания скопирована";
 
-/* Date when user joined the chat. "Joined Swiftgram Chat" */
+/* Date when user joined the chat. "Joined DarkGram Chat" */
 "Chat.JoinedDateTitle" = "дата вступления в %@";
 "Chat.JoinedDate.Copied" = "Дата вступления скопирована";
 /* Date when user registered in Telegram. Will be shown like "Registered\n24 May 2016" */
@@ -168,7 +168,7 @@
 "Settings.secondsInMessages" = "Секунды в Сообщениях";
 
 "Settings.CallConfirmation" = "Подтверждение вызова";
-"Settings.CallConfirmation.Notice" = "Swiftgram запросит подтверждение перед совершением звонка.";
+"Settings.CallConfirmation.Notice" = "DarkGram запросит подтверждение перед совершением звонка.";
 
 /* Confirmation before making a Call */
 "CallConfirmation.Audio.Title" = "Позвонить?";
@@ -193,11 +193,11 @@
 "SessionBackup.LoggedIn" = "Залогинен";
 "SessionBackup.LoggedOut" = "Разлогинен";
 "SessionBackup.DeleteAll.Title" = "Удалить все сессии?";
-"SessionBackup.DeleteAll.Text" = "Все сессии будут удалены из Keychain.\n\nАккаунты не будут разлогинены из Swiftgram.";
+"SessionBackup.DeleteAll.Text" = "Все сессии будут удалены из Keychain.\n\nАккаунты не будут разлогинены из DarkGram.";
 "SessionBackup.DeleteSingle.Title" = "Удалить 1 (одну) сессию?";
-"SessionBackup.DeleteSingle.Text" = "%@ сессия будет удалена из Keychain.\n\nАккаунт не будет разлогинен из Swiftgram.";
+"SessionBackup.DeleteSingle.Text" = "%@ сессия будет удалена из Keychain.\n\nАккаунт не будет разлогинен из DarkGram.";
 "SessionBackup.RemoveFromApp.Title" = "Удалить аккаунт из приложения?";
-"SessionBackup.RemoveFromApp.Text" = "%@ сессия БУДЕТ УДАЛЕНА из Swiftgram! Сессия останется активной, чтобы вы могли восстановить ее позже.";
+"SessionBackup.RemoveFromApp.Text" = "%@ сессия БУДЕТ УДАЛЕНА из DarkGram! Сессия останется активной, чтобы вы могли восстановить ее позже.";
 "SessionBackup.Notice" = "Сессии шифруются и хранятся в Keychain устройства. Сессии никогда не покидают ваше устройство.\n\nВАЖНО: Чтобы восстановить сессии на новом устройстве или после сброса системы, ОБЯЗАТЕЛЬНО включите шифрование резервных копий ОС, иначе Keychain будет утерян при восстановлении.\n\nПРИМЕЧАНИЕ: Сессии всё ещё могут быть разлогинены самим Telegram или с другого устройства.";
 
 "AuthorizationError.Notice" = "Telegram разлогинил текущую сессию.";
@@ -224,11 +224,11 @@
 
 "PayWall.SessionBackup.Title" = "Бэкап Аккаунтов";
 "PayWall.SessionBackup.Notice" = "Вход в аккаунты без кода, даже после переустановки. Безопасное хранение в Keychain на устройстве.";
-"PayWall.SessionBackup.Description" = "Смена устройства или удаление Swiftgram больше не проблема. Восстановите все ваши Сессии, которые активны на серверах Telegram.";
+"PayWall.SessionBackup.Description" = "Смена устройства или удаление DarkGram больше не проблема. Восстановите все ваши Сессии, которые активны на серверах Telegram.";
 
 "PayWall.MessageFilter.Title" = "Фильтр сообщений";
 "PayWall.MessageFilter.Notice" = "Уменьшает видимость навязчивых сообщений со СПАМом или рекламой.";
-"PayWall.MessageFilter.Description" = "Создайте список ключевых слов, которые вы не хотите встречать, и Swiftgram снизит их видимость.";
+"PayWall.MessageFilter.Description" = "Создайте список ключевых слов, которые вы не хотите встречать, и DarkGram снизит их видимость.";
 
 "PayWall.Notifications.Title" = "Отключение @тэгов и ответов";
 "PayWall.Notifications.Notice" = "Скрывает или приглушает неважные уведомления.";
@@ -239,10 +239,10 @@
 "PayWall.InputToolbar.Description" = "Применяйте и очищайте форматирование, переносите абзацы как Pro.";
 
 "PayWall.AppIcons.Title" = "Уникальные иконки приложения";
-"PayWall.AppIcons.Notice" = "Настройка внешнего вида Swiftgram на главном экране.";
+"PayWall.AppIcons.Notice" = "Настройка внешнего вида DarkGram на главном экране.";
 
-"PayWall.About.Title" = "О Swiftgram Pro";
-"PayWall.About.Notice" = "Бесплатная версия Swiftgram предлагает десятки функций и улучшений по сравнению с приложением Telegram. Новые функции и синхронизация Swiftgram с ежемесячными обновлениями Telegram — это огромные усилия, требующие много времени и дорогой техники.\n\nSwiftgram — это приложение с открытым исходным кодом, которое уважает вашу конфиденциальность и не беспокоит вас рекламой. Подписываясь на Swiftgram Pro, вы получаете доступ к эксклюзивным функциям и поддерживаете независимого разработчика.";
+"PayWall.About.Title" = "О DarkGram Pro";
+"PayWall.About.Notice" = "Бесплатная версия DarkGram предлагает десятки функций и улучшений по сравнению с приложением Telegram. Новые функции и синхронизация DarkGram с ежемесячными обновлениями Telegram — это огромные усилия, требующие много времени и дорогой техники.\n\nDarkGram — это приложение с открытым исходным кодом, которое уважает вашу конфиденциальность и не беспокоит вас рекламой. Подписываясь на DarkGram Pro, вы получаете доступ к эксклюзивным функциям и поддерживаете независимого разработчика.";
 /* DO NOT TRANSLATE */
 "PayWall.About.Signature" = "@Kylmakalle";
 /* DO NOT TRANSLATE */
@@ -256,8 +256,8 @@
 "PayWall.Privacy" = "Политика конфиденциальности";
 "PayWall.TermsURL" = "https://swiftgram.app/terms";
 "PayWall.PrivacyURL" = "https://swiftgram.app/privacy";
-"PayWall.Notice.Markdown" = "Подписываясь на Swiftgram Pro, вы соглашаетесь с [Условиями использования Swiftgram](%1$@) и [Политикой конфиденциальности](%2$@).";
-"PayWall.Notice.Raw" = "Подписываясь на Swiftgram Pro, вы соглашаетесь с Условиями использования и Политикой конфиденциальности Swiftgram.";
+"PayWall.Notice.Markdown" = "Подписываясь на DarkGram Pro, вы соглашаетесь с [Условиями использования DarkGram](%1$@) и [Политикой конфиденциальности](%2$@).";
+"PayWall.Notice.Raw" = "Подписываясь на DarkGram Pro, вы соглашаетесь с Условиями использования и Политикой конфиденциальности DarkGram.";
 
 "PayWall.Button.OpenPro" = "Pro функции";
 "PayWall.Button.Purchasing" = "Покупка...";
@@ -284,3 +284,174 @@
 "Settings.NY.Notice" = "Доступны только на ограниченное время!";
 "Settings.videoControlsInFooter" = "Кнопки видео снизу";
 "Settings.HideAccountInNotifications" = "Скрыть аккаунт в уведомлениях";
+
+"Chat.Created" = "создан: %@";
+"Settings.Ghost.Title" = "Режим инкогнито";
+"Settings.Ghost.Full" = "Полный аноним";
+"Settings.Ghost.StealthStories" = "Скрытый просмотр историй";
+"Settings.Ghost.Status.Full" = "Полный аноним включён. Отметки о прочтении, статус «печатает» и время в сети не отправляются, истории не отмечаются просмотренными.";
+"Settings.Ghost.Status.Stories" = "Истории не отмечаются просмотренными. Отметки о прочтении, статус «печатает» и время в сети по-прежнему отправляются.";
+"Settings.Ghost.Status.Off" = "Выключено. Собеседники видят ваши отметки о прочтении, набор текста и время в сети.";
+"Settings.History.Title" = "История сообщений";
+"Settings.History.KeepDeleted" = "Сохранять удалённые";
+"Settings.History.KeepEdits" = "Хранить историю правок";
+"Settings.History.Notice" = "Удалённые входящие сообщения остаются в чате, а прошлые версии изменённых сохраняются. Работает только для сообщений, полученных при включённой настройке; никуда не отправляется.";
+"ContextMenu.EditHistory" = "История правок";
+"ContextMenu.EditHistory.Current" = "Текущая версия:";
+"Settings.History.BypassCopyProtection" = "Игнорировать защиту контента";
+"Settings.History.BypassCopyProtection.Notice" = "Разрешает сохранять медиа и копировать текст в чатах и каналах, где владелец это запретил. Запрет соблюдает само приложение, поэтому его снятие остаётся на этом устройстве.";
+"SendConfirmation.Title" = "Отправить в этот чат?";
+"SendConfirmation.Send" = "Отправить";
+"Settings.ConfirmSend" = "Подтверждать отправку в группы";
+"Settings.ConfirmSend.Notice" = "Спрашивает подтверждение перед отправкой в группу или канал и показывает название чата. Личные переписки не затрагиваются.";
+"NotifyKeywords.Title" = "Оповещения по словам";
+"NotifyKeywords.SubTitle" = "Уведомление приходит, когда любое из этих слов появляется в любом чате, включая отключённые.";
+"QuickReplies.Title" = "Быстрые ответы";
+"QuickReplies.SubTitle" = "Заготовленные тексты из панели над клавиатурой. Нажатие вставляет текст в место курсора.";
+"ContextMenu.SetAlias" = "Локальное имя";
+"ContextMenu.SetAlias.Subtitle" = "Видно только вам. Оставьте пустым, чтобы вернуть настоящее имя.";
+"ContextMenu.ExportChat" = "Экспорт чата";
+"Settings.MoreFeatures" = "Дополнительно";
+"Settings.DarkGram.Header" = "DarkGram";
+"Settings.DarkGram.Notice" = "Всё ниже есть только в DarkGram. Обычные настройки Telegram продолжаются дальше по этому экрану.";
+"Settings.Protection.Title" = "Защита и контроль";
+"Settings.MoreFeatures.Notice" = "Оповещения по словам, быстрые ответы, фильтр сообщений, резервные копии сессий, иконки и бейджи.";
+"Settings.Backup.Title" = "Резервная копия настроек";
+"Settings.Backup.Export" = "Выгрузить настройки";
+"Settings.Backup.Import" = "Загрузить настройки";
+"Settings.Backup.Notice" = "Сохраняет все переключатели DarkGram в один файл. Переподпись и установка новой сборки настройки сохраняют; теряются они только при удалении приложения.";
+"SettingsBackup.Export.Failed" = "Не удалось записать файл настроек.";
+"SettingsBackup.Import.Failed" = "В файле нет распознаваемых настроек.";
+"SettingsBackup.Import.Done" = "Настройки восстановлены. Перезапустите приложение, чтобы применить всё.";
+"Settings.Ghost.Schedule" = "По расписанию";
+"Settings.Ghost.Schedule.From" = "С";
+"Settings.Ghost.Schedule.To" = "До";
+"Settings.Ghost.Schedule.Notice" = "Включает инкогнито автоматически в этот промежуток. Интервал через полночь, например с 23:00 до 07:00, работает как ожидается.";
+"Settings.KeywordAlertSound" = "Отдельный звук для оповещений";
+"Settings.KeywordAlertSound.Notice" = "Оповещения по словам звучат настойчивее обычных сообщений, чтобы отслеживаемое слово не потерялось среди них.";
+"ContextMenu.ContactNote" = "Заметка о контакте";
+"ContextMenu.ContactNote.Subtitle" = "Личная, хранится только на этом устройстве. Оставьте пустой, чтобы удалить.";
+"ContextMenu.GhostChat" = "Инкогнито в этом чате";
+"ContextMenu.UnghostChat" = "Отключить инкогнито здесь";
+"ContextMenu.ChatInfo" = "Сводка по чату";
+"ChatInfo.Contact.Mutual" = "Вы есть в контактах друг у друга.";
+"ChatInfo.Contact.NotMutual" = "Контакт не взаимный — скорее всего, вы у него не сохранены.";
+"ChatInfo.Total" = "Сообщений";
+"ChatInfo.Mine" = "Отправлено вами";
+"ChatInfo.Theirs" = "Получено";
+"ChatInfo.Deleted" = "Сохранено после удаления";
+"ChatInfo.Range" = "Период";
+"ChatInfo.Notice" = "Счётчики охватывают историю, сохранённую на этом устройстве, а не всю переписку на сервере.";
+"Settings.LocalSearch" = "Сначала искать в скачанном";
+"Settings.LocalSearch.Notice" = "Результаты по сообщениям, уже загруженным на устройство, появляются мгновенно и работают без сети. Если локально ничего не нашлось, запрос уходит на сервер.";
+"Settings.Diagnostics.Title" = "Диагностика";
+"Settings.Diagnostics.LastFailure" = "Последний сбой";
+"Settings.Diagnostics.Notice" = "Записывается только на этом устройстве и никуда не отправляется. Пригодится, когда нужно сообщить о проблеме.";
+"Settings.Signature.Remaining" = "Дней подписи осталось";
+"Settings.Signature.Expired" = "Подпись истекла. Переподпишите приложение, чтобы открыть его снова.";
+"SettingsBackup.Diagnostics.Title" = "Последний сбой";
+"SettingsBackup.Diagnostics.Clean" = "Прошлый запуск завершился штатно.";
+"SettingsBackup.Diagnostics.Copy" = "Скопировать";
+"SettingsBackup.Diagnostics.Clear" = "Очистить";
+"BulkDelete.Title" = "Удалить все мои сообщения";
+"BulkDelete.Confirm" = "Будут удалены все ваши сообщения в этом чате, у всех участников. Отменить нельзя. Сообщений к удалению:";
+"BulkDelete.Action" = "Удалить";
+"BulkDelete.None" = "В этом чате нет ваших сообщений.";
+"ChatInfo.Storage" = "Медиа в кэше";
+"ChatList.Ghost.Enable" = "Включить инкогнито";
+"ChatList.Ghost.Disable" = "Выключить инкогнито";
+"Settings.Gestures.DoubleTapIncoming" = "Двойное нажатие по чужому сообщению";
+"Settings.Gestures.DoubleTapOutgoing" = "Двойное нажатие по своему сообщению";
+"Settings.Gestures.Action.default" = "Отправить реакцию";
+"Settings.Gestures.Action.none" = "Ничего не делать";
+"Settings.Gestures.Action.edit" = "Редактировать";
+"Settings.Gestures.Action.reply" = "Ответить";
+"Settings.Gestures.Action.copy" = "Скопировать текст";
+"Settings.Protection.SuspiciousNames" = "Раскрывать поддельные имена файлов";
+"Settings.Protection.SuspiciousNames.Notice" = "Помечает имена, где невидимые символы разворачивают текст задом наперед или где смешаны алфавиты, чтобы одно имя выглядело как другое. Показывается настоящее имя вместо замаскированного.";
+"Settings.Protection.SessionWatch" = "Предупреждать о новых сеансах";
+"Settings.Protection.SessionWatch.Notice" = "Проверяет активные сеансы при запуске и сообщает, когда появляется тот, которого раньше не было. Первый запуск только запоминает текущие.";
+"SessionWatch.Title" = "Новый сеанс";
+"SessionWatch.Text" = "В аккаунт вошёл сеанс, которого раньше не было:";
+"SessionWatch.Dismiss" = "Понятно";
+"ChatInfo.Registered" = "Возраст аккаунта";
+"ChatInfo.Registered.Recent" = "недавний (оценка недоступна)";
+"ChatInfo.Signals" = "Признаки";
+"ChatInfo.Signal.NoUsername" = "нет юзернейма";
+"ChatInfo.Signal.NoPhoto" = "нет фото";
+"ChatInfo.Signal.Scam" = "помечен как мошенник";
+"ChatInfo.Signal.Fake" = "помечен как подделка";
+"Privacy.Audit.Title" = "Что видно посторонним";
+"Privacy.Audit.Exposed" = "Видно всем:";
+"Privacy.Audit.None" = "Всем не видно ничего.";
+"Privacy.Audit.Hidden" = "Ограниченных настроек:";
+"Privacy.Audit.Discovery" = "Любой, у кого есть ваш номер, может найти аккаунт.";
+"Privacy.LastSeen" = "Время в сети";
+"Privacy.Photo" = "Фото профиля";
+"Privacy.Forwards" = "Ссылка при пересылке";
+"Privacy.Phone" = "Номер телефона";
+"Privacy.Groups" = "Добавление в группы";
+"Privacy.Calls" = "Звонки";
+"Privacy.VoiceMessages" = "Голосовые сообщения";
+"Privacy.Bio" = "О себе";
+"Connection.Title" = "Соединение";
+"Connection.State" = "Состояние";
+"Connection.State.Online" = "Подключено";
+"Connection.State.Connecting" = "Подключение";
+"Connection.State.Updating" = "Обновление";
+"Connection.State.NoNetwork" = "Ожидание сети";
+"Connection.Datacenter" = "Дата-центр";
+"Connection.Proxy.Active" = "Трафик идёт через прокси";
+"Connection.Proxy.Direct" = "Прямое соединение, прокси не используется.";
+"Settings.Protection.NameChanges" = "Записывать смену имён";
+"Settings.Protection.NameChanges.Notice" = "Отмечает, когда контакт или канал меняет имя или юзернейм. Видно в информации о чате. Проданный или угнанный аккаунт сохраняет переписку и место в списке, становясь другим человеком.";
+"ChatInfo.Renamed" = "Переименован";
+"ChatInfo.UsernameChanged" = "Смена юзернейма";
+"Settings.Protection.LinkTracking" = "Убирать трекеры из ссылок";
+"Settings.Protection.LinkTracking.Notice" = "Удаляет идентифицирующие параметры перед открытием ссылки. Они переживают копирование и пересылку, иначе общая ссылка переносит личность первого получателя на всех остальных.";
+"DangerousFile.Title" = "Это не документ";
+"DangerousFile.Profile" = "Это профиль конфигурации. Его установка может добавить корневой сертификат и прокси, после чего выдавший его сможет читать ваш шифрованный трафик. Открывайте, только если точно знаете, кто и зачем его прислал.";
+"DangerousFile.Shortcut" = "Это быстрая команда. Она выполняет действия на устройстве, а не показывает содержимое.";
+"DangerousFile.Executable" = "Это программа. На iOS она безвредна, но запустится, если открыть её на компьютере.";
+"DangerousFile.Script" = "Это скрипт. На iOS он безвреден, но выполнится, если открыть его на компьютере.";
+"DangerousFile.Open" = "Всё равно открыть";
+"DangerousFile.Cancel" = "Отмена";
+"Launch.Duration" = "Последний запуск занял";
+"LinkCheck.Blocked.Title" = "Домен заблокирован";
+"LinkCheck.Blocked.Text" = "Этот адрес в вашем чёрном списке, ссылка не открыта:";
+"LinkCheck.Warning.blockedDomain" = "Домен в чёрном списке.";
+"LinkCheck.Warning.userInfo" = "Перед знаком @ стоит обманка: браузер её отбросит и откроет адрес после @.";
+"LinkCheck.Warning.punycode" = "Домен записан в punycode (xn--). Так выглядит поддельный адрес, скопированный как текст.";
+"LinkCheck.Warning.mixedScripts" = "В домене смешаны алфавиты: часть букв выглядит как латиница, но ей не является.";
+"LinkCheck.Warning.ipAddress" = "Вместо имени сайта голый IP-адрес. Обычным сайтам это не нужно.";
+"SendCheck.Title" = "Проверьте перед отправкой";
+"SendCheck.SendAnyway" = "Всё равно отправить";
+"SendCheck.LoginCode" = "В сообщении код входа в ваш Telegram. Тот, кто его получит, войдёт в аккаунт. Ни поддержка, ни друзья, ни боты его не просят.";
+"SendCheck.Location" = "В фото, которое уходит файлом, записаны координаты места съёмки:";
+"FileHash.NotDownloaded" = "Файл ещё не загружен на устройство. Хэш считается только по уже скачанному файлу.";
+"FileHash.Copy" = "Скопировать";
+"ChatInfo.Signal.Impersonation" = "выдаёт себя за службу, но не верифицирован";
+"Privacy.Audit.TwoStepOff" = "Облачный пароль (двухэтапная проверка) не установлен. Сейчас для входа в аккаунт достаточно одного кода.";
+"Privacy.Audit.NoRecoveryEmail" = "У облачного пароля нет почты для восстановления.";
+"Settings.Protection.LinkAddress" = "Проверять адрес ссылки";
+"Settings.Protection.LinkAddress.Notice" = "Предупреждает, если ссылка ведёт не туда, куда выглядит: обманка перед @, punycode, смешанные алфавиты, голый IP.";
+"Settings.Protection.BlockedDomains" = "Чёрный список доменов";
+"Settings.Protection.BlockedDomains.Hint" = "Домены через запятую. Поддомены блокируются тоже.";
+"BlockedDomains.Cancel" = "Отмена";
+"BlockedDomains.Save" = "Сохранить";
+"Settings.Protection.LoginCode" = "Защита кода входа";
+"Settings.Protection.LoginCode.Notice" = "Останавливает отправку, если в сообщении код, который только что прислал Telegram, даже написанный через пробелы или дефисы.";
+"Settings.Protection.FileLocation" = "Геометки в файлах";
+"Settings.Protection.FileLocation.Notice" = "Предупреждает, если фото, отправляемое файлом, содержит координаты места съёмки.";
+"Settings.Protection.HidePreviews" = "Скрыть текст в списке чатов";
+"Settings.Protection.PrivacyBlur" = "Размывать в переключателе приложений";
+"Settings.Protection.Screen.Notice" = "От тех, кто смотрит на экран: список чатов показывает только названия, а в переключателе приложений DarkGram размыт.";
+"SecurityLog.Title" = "Журнал безопасности";
+"SecurityLog.Empty" = "Пока ничего не произошло.";
+"SecurityLog.Clear" = "Очистить";
+"SecurityLog.Kind.session" = "Новый сеанс";
+"SecurityLog.Kind.rename" = "Смена имени";
+"SecurityLog.Kind.blockedLink" = "Заблокирована ссылка";
+"SecurityLog.Kind.suspiciousLink" = "Подозрительная ссылка";
+"SecurityLog.Kind.loginCode" = "Попытка отправить код входа";
+"SecurityLog.Kind.fileLocation" = "Файл с геометкой";
