@@ -186,7 +186,7 @@ private func SGControllerEntries(presentationData: PresentationData, callListSet
     
     let id = SGItemListCounter()
     
-    entries.append(.searchInput(id: id.count, section: .search, title: NSAttributedString(string: "🔍"), text: state.searchQuery ?? "", placeholder: strings.Common_Search))
+    entries.append(.searchInput(id: id.count, section: .search, title: NSAttributedString(string: "рџ”Ќ"), text: state.searchQuery ?? "", placeholder: strings.Common_Search))
     
     
     if SGSimpleSettings.shared.canUseNY {
@@ -755,9 +755,9 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
             case .doubleTapIncoming, .doubleTapOutgoing:
                 // MARK: DarkGram
                 let isIncoming = setting == .doubleTapIncoming
+                let current = isIncoming ? SGSimpleSettings.shared.messageDoubleTapActionIncoming : SGSimpleSettings.shared.messageDoubleTapActionOutgoing
                 for action in SGSimpleSettings.MessageDoubleTapAction.available(incoming: isIncoming) {
-                    items.append(ActionSheetButtonItem(title: i18n("Settings.Gestures.Action." + action.rawValue, presentationData.strings.baseLanguageCode), color: .accent, action: { [weak actionSheet] in
-                        actionSheet?.dismissAnimated()
+                    options.append(SGOneFromManyOption(title: i18n("Settings.Gestures.Action." + action.rawValue, presentationData.strings.baseLanguageCode), isSelected: current == action.rawValue, action: {
                         if isIncoming {
                             SGSimpleSettings.shared.messageDoubleTapActionIncoming = action.rawValue
                         } else {
@@ -770,9 +770,9 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
                 // 24 plain hour choices: a time picker would need its own controller for a
                 // value that only ever has 24 possibilities.
                 let isFrom = setting == .ghostScheduleFrom
+                let current = isFrom ? SGSimpleSettings.shared.ghostScheduleFromHour : SGSimpleSettings.shared.ghostScheduleToHour
                 for hour in Int32(0) ..< Int32(24) {
-                    items.append(ActionSheetButtonItem(title: String(format: "%02d:00", hour), color: .accent, action: { [weak actionSheet] in
-                        actionSheet?.dismissAnimated()
+                    options.append(SGOneFromManyOption(title: String(format: "%02d:00", hour), isSelected: current == hour, action: {
                         if isFrom {
                             SGSimpleSettings.shared.ghostScheduleFromHour = hour
                         } else {

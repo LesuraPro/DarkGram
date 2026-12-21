@@ -18,8 +18,10 @@ import SwiftSignalKit
 // app's presentation layer, and adding one for two dialogs would not pay for itself.
 
 func darkGramTopViewController() -> UIViewController? {
-    let keyWindow = UIApplication.shared.windows.first(where: { $0.isKeyWindow })
-        ?? UIApplication.shared.windows.first
+    let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+    let scene = scenes.first { $0.activationState == .foregroundActive }
+        ?? scenes.first { $0.activationState == .foregroundInactive }
+    let keyWindow = scene?.keyWindow ?? scene?.windows.first(where: { !$0.isHidden })
     var controller = keyWindow?.rootViewController
     // Walk to the frontmost presented controller, or the picker appears behind whatever is open.
     while let presented = controller?.presentedViewController {
