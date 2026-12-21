@@ -141,7 +141,7 @@ private func darkGramLocationWarning(context: AccountContext, messages: [Enqueue
     if files.isEmpty {
         return .single([])
     }
-    let mediaBox = context.account.postbox.mediaBox
+    let resources = context.engine.resources
     return Signal<[String], NoError> { subscriber in
         var names: [String] = []
         for file in files {
@@ -149,7 +149,7 @@ private func darkGramLocationWarning(context: AccountContext, messages: [Enqueue
             if let local = file.resource as? LocalFileReferenceMediaResource {
                 path = local.localFilePath
             } else {
-                path = mediaBox.completedResourcePath(file.resource)
+                path = resources.completedResourcePath(id: EngineMediaResource.Id(file.resource.id))
             }
             guard let path = path,
                   let source = CGImageSourceCreateWithURL(URL(fileURLWithPath: path) as CFURL, nil),

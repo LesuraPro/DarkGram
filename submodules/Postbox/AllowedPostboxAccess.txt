@@ -215,6 +215,8 @@ submodules/TelegramUI/Sources/ChatHistoryListNode.swift
 submodules/TelegramUI/Sources/ChatPinnedMessageTitlePanelNode.swift
 submodules/TelegramUI/Sources/CreateGroupController.swift
 submodules/TelegramUI/Sources/CreatePeerAvatarSetup.swift
+submodules/TelegramUI/Sources/DarkGramChatExport.swift
+submodules/TelegramUI/Sources/DarkGramSendChecks.swift
 submodules/TelegramUI/Sources/DocumentPreviewController.swift
 submodules/TelegramUI/Sources/EditAccessoryPanelNode.swift
 submodules/TelegramUI/Sources/FetchCachedRepresentations.swift

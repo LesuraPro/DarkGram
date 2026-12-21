@@ -43,10 +43,10 @@ func darkGramShowFileHash(
 ) {
     let strings = chatPresentationInterfaceState.strings
     let lang = strings.baseLanguageCode
-    let mediaBox = context.account.postbox.mediaBox
+    let resources = context.engine.resources
 
     let signal: Signal<String?, NoError> = Signal<String?, NoError> { subscriber in
-        if let path = mediaBox.completedResourcePath(file.resource) {
+        if let path = resources.completedResourcePath(id: EngineMediaResource.Id(file.resource.id)) {
             subscriber.putNext(darkGramSHA256(path: path))
         } else {
             subscriber.putNext(nil)
