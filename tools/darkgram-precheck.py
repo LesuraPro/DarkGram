@@ -27,6 +27,7 @@ TYPE_MODULES = {
     "promptController": "PromptUI",
     "UTType": "UniformTypeIdentifiers",
     "SGSimpleSettings": "SGSimpleSettings",
+    "i18n": "SGStrings",
 }
 
 SETTINGS = os.path.join(REPO, "Swiftgram", "SGSimpleSettings", "Sources", "SimpleSettings.swift")
@@ -63,6 +64,9 @@ def check_imports(problems):
                 continue
             # Word boundaries: 'UTType' must not match 'UTTypeReference' and friends.
             if not re.search(r"\b" + re.escape(symbol) + r"\b", body):
+                continue
+            # String.i18n is a visible extension. The standalone i18n function needs a direct import.
+            if symbol == "i18n" and not re.search(r"(?<![.\w])i18n\s*\(", body):
                 continue
             if module not in imports:
                 problems.append(
