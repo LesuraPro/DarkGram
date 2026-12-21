@@ -110,6 +110,7 @@ jobs:
 
           # SideStore signs on the device. Keep the stub configuration for bundle IDs,
           # but build without embedding the expired verification profiles or signing the IPA.
+          python3 tools/prepare-unsigned-ios.py
           printf '\nbuild --features=disable_legacy_signing\n' >> .bazelrc
           python3 -u build-system/Make/Make.py \
             --bazelUserRoot="$BAZEL_USER_ROOT" \
